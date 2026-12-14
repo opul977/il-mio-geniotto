@@ -26,7 +26,7 @@ export default function ArticlePage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-6 leading-tight">
                             Imparare l'Inglese con l'AI: Come Superare il Blocco Parlato con un Tutor Personale
                         </h1>
-                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Settembre 2026 • Tempo di lettura: 8 min • Di Marco Gennari</p>
+                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Settembre 2026 • Tempo di lettura: 8 min • Di wolf.G AI</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -91,8 +91,8 @@ export default function ArticlePage() {
                             👨‍🏫
                         </div>
                         <div>
-                            <p className="font-black text-slate-800 text-sm">Marco Gennari</p>
-                            <p className="text-xs text-slate-500 font-medium mt-1">Educatore digitale e fondatore di Il Mio Geniotto. Con oltre 10 anni di esperienza nell&apos;educazione italiana e nella tecnologia applicata all&apos;apprendimento, Marco si dedica a rendere lo studio accessibile a tutti gli studenti italiani.</p>
+                            <p className="font-black text-slate-800 text-sm">wolf.G AI</p>
+                            <p className="text-xs text-slate-500 font-medium mt-1">Team editoriale e sviluppatore di Il Mio Geniotto, dedicato a rendere lo studio accessibile a tutti gli studenti italiani.</p>
                         </div>
                     </div>
                 </div>

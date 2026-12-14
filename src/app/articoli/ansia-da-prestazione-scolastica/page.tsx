@@ -26,7 +26,7 @@ export default function ArticlePage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-6 leading-tight">
                             Ansia da Prestazione Scolastica: Come Riconoscerla e Superarla
                         </h1>
-                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Giugno 2026 • Tempo di lettura: 9 min • Di Marco Gennari</p>
+                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Giugno 2026 • Tempo di lettura: 9 min • Di wolf.G AI</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -40,7 +40,7 @@ export default function ArticlePage() {
                                 L&apos;ansia da prestazione scolastica è una forma specifica di ansia situazionale che si manifesta in risposta a situazioni valutative — interrogazioni, compiti in classe, esami, presentazioni orali. Non è semplicemente &quot;essere nervosi&quot;: quando raggiunge una certa intensità, interferisce concretamente con le prestazioni cognitive, rendendo paradossalmente più difficile quel che già si sa.
                             </p>
                             <p>
-                                I dati sono eloquenti: secondo una ricerca dell&apos;OCSE, circa il 60% degli studenti quindicenni nei paesi sviluppati riporta di sentirsi ansioso davanti ai test, anche quando si è preparato bene. In Italia, uno studio condotto dall&apos;Università di Bologna ha rilevato che il 30% degli studenti delle superiori manifesta livelli di ansia da esame clinicamente significativi, con un picco evidente durante il terzo e il quinto anno.
+                                I dati dell&apos;indagine OCSE PISA 2015 mostrano quanto il fenomeno sia diffuso: in media nei paesi OCSE, il 55% degli studenti quindicenni riferisce di sentirsi molto ansioso prima di una verifica anche quando si è preparato bene, e il 59% teme spesso che il test risulti difficile.
                             </p>
                             <p>
                                 È importante distinguere tra l&apos;ansia &quot;fisiologica&quot; — quel livello moderato di attivazione che in realtà migliora le prestazioni, affinando l&apos;attenzione e aumentando la motivazione — e l&apos;ansia &quot;patologica&quot;, che supera la soglia di utilità e diventa un ostacolo. La curva di Yerkes-Dodson descrive questo fenomeno: le prestazioni crescono con l&apos;attivazione fino a un certo punto, poi calano drasticamente se l&apos;ansia diventa eccessiva.
@@ -71,7 +71,7 @@ export default function ArticlePage() {
                             <ul className="list-disc pl-6 space-y-3">
                                 <li><strong>Preparazione progressiva e simulazioni:</strong> Studia con largo anticipo e simula le condizioni dell&apos;interrogazione — chiedi a un familiare di interrogarti, metti il timer durante un esercizio come se fosse il compito vero. La familiarità con la situazione riduce la sua minaccia percepita.</li>
                                 <li><strong>Tecnica del &quot;writing espressivo&quot;:</strong> Studi dell&apos;Università di Chicago hanno dimostrato che scrivere liberamente per 10 minuti le proprie preoccupazioni prima di un esame riduce significativamente l&apos;ansia. Esternalizzare i pensieri negativi libera risorse cognitive che altrimenti sarebbero impegnate a &quot;gestirli&quot; durante la performance.</li>
-                                <li><strong>Riformulazione cognitiva:</strong> Invece di dirsi &quot;sono ansioso&quot;, prova a riformulare con &quot;sono emozionato&quot;. La ricerca mostra che questa piccola differenza linguistica cambia il modo in cui il cervello interpreta l&apos;attivazione fisiologica, trasformandola da minaccia a risorsa.</li>
+                                <li><strong>Riformulazione cognitiva:</strong> Invece di dirsi &quot;sono ansioso&quot;, prova a riformulare con &quot;sono emozionato&quot;. Questa piccola differenza linguistica aiuta a cambiare il modo in cui si interpreta l&apos;attivazione fisiologica, trasformandola da minaccia a risorsa.</li>
                             </ul>
 
                             <h3 className="text-xl font-black text-slate-700 mt-6 mb-3">Durante la valutazione</h3>
@@ -97,14 +97,27 @@ export default function ArticlePage() {
                             <p>
                                 L&apos;ansia da prestazione scolastica è una delle esperienze più comuni e allo stesso tempo più silenziose dell&apos;adolescenza: molti ragazzi la vivono senza nominarla, senza parlarne, convinti che sia una debolezza da nascondere. Non lo è. È una risposta umana comprensibile a situazioni di valutazione, e riconoscerla è già il primo passo per gestirla. Con le strategie giuste, il supporto degli adulti di riferimento e — quando necessario — l&apos;aiuto di un professionista, ogni studente può imparare a trasformare l&apos;energia dell&apos;ansia in carburante per la performance, invece che in ostacolo.
                             </p>
+                            <p className="text-sm text-slate-500 italic mt-4">
+                                Nota: questo articolo ha finalità esclusivamente informative ed educative e non sostituisce il parere di uno psicologo, medico o altro professionista sanitario qualificato.
+                            </p>
                         </section>
 
                         <section className="bg-slate-50 rounded-2xl p-6 mt-8">
                             <h3 className="text-lg font-black text-slate-700 mb-3">📚 Fonti e Approfondimenti</h3>
                             <ul className="space-y-2 text-sm text-slate-500">
-                                <li>• Ramirez, G., &amp; Beilock, S. L. (2011). Writing about testing worries boosts exam performance in the classroom. <em>Science</em>, 331(6014), 211–213.</li>
+                                <li>
+                                    • Ramirez, G., &amp; Beilock, S. L. (2011). Writing about testing worries boosts exam performance in the classroom. <em>Science</em>, 331(6014), 211–213.{" "}
+                                    <a href="https://doi.org/10.1126/science.1199427" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                                        DOI: 10.1126/science.1199427
+                                    </a>
+                                </li>
                                 <li>• Yerkes, R. M., &amp; Dodson, J. D. (1908). The relation of strength of stimulus to rapidity of habit-formation. <em>Journal of Comparative Neurology and Psychology</em>, 18(5), 459–482.</li>
-                                <li>• OCSE (2017). <em>PISA 2015 Results: Students&apos; Well-Being</em> (Volume III). OECD Publishing, Paris.</li>
+                                <li>
+                                    • OCSE (2017). <em>PISA 2015 Results: Students&apos; Well-Being</em> (Volume III). OECD Publishing, Paris.{" "}
+                                    <a href="https://doi.org/10.1787/9789264273856-en" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                                        DOI: 10.1787/9789264273856-en
+                                    </a>
+                                </li>
                             </ul>
                         </section>
                     </div>
@@ -115,8 +128,8 @@ export default function ArticlePage() {
                             👨‍🏫
                         </div>
                         <div>
-                            <p className="font-black text-slate-800 text-sm">Marco Gennari</p>
-                            <p className="text-xs text-slate-500 font-medium mt-1">Educatore digitale e fondatore di Il Mio Geniotto. Con oltre 10 anni di esperienza nell&apos;educazione italiana e nella tecnologia applicata all&apos;apprendimento, Marco si dedica a rendere lo studio accessibile a tutti gli studenti italiani.</p>
+                            <p className="font-black text-slate-800 text-sm">wolf.G AI</p>
+                            <p className="text-xs text-slate-500 font-medium mt-1">Team editoriale e sviluppatore di Il Mio Geniotto, dedicato a rendere lo studio accessibile a tutti gli studenti italiani.</p>
                         </div>
                     </div>
                 </div>

@@ -26,7 +26,7 @@ export default function ArticlePage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-6 leading-tight">
                             Schermi e Studio: Come Costruire un Equilibrio Digitale Sano per Ragazzi e Genitori
                         </h1>
-                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Agosto 2026 • Tempo di lettura: 9 min • Di Marco Gennari</p>
+                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Agosto 2026 • Tempo di lettura: 9 min • Di wolf.G AI</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -77,7 +77,12 @@ export default function ArticlePage() {
                         <section className="bg-slate-50 rounded-2xl p-6 mt-8">
                             <h3 className="text-lg font-black text-slate-700 mb-3">📚 Fonti e Approfondimenti</h3>
                             <ul className="space-y-2 text-sm text-slate-500">
-                                <li>• Ward, A. F., et al. (2017). Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity. <em>Journal of the Association of Consumer Research</em>, 2(2), 140–154.</li>
+                                <li>
+                                    • Ward, A. F., et al. (2017). Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity. <em>Journal of the Association of Consumer Research</em>, 2(2), 140–154.{" "}
+                                    <a href="https://doi.org/10.1086/691462" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                                        DOI: 10.1086/691462
+                                    </a>
+                                </li>
                                 <li>• Twenge, J. M., & Campbell, W. K. (2018). Associations between screen time and lower psychological well-being among children and adolescents. <em>Preventive Medicine Reports</em>, 12, 271–283.</li>
                                 <li>• Società Italiana di Pediatria (SIP) (2023). <em>Linee guida sull'uso dei dispositivi digitali nell'infanzia e adolescenza</em>.</li>
                             </ul>
@@ -90,8 +95,8 @@ export default function ArticlePage() {
                             👨‍🏫
                         </div>
                         <div>
-                            <p className="font-black text-slate-800 text-sm">Marco Gennari</p>
-                            <p className="text-xs text-slate-500 font-medium mt-1">Educatore digitale e fondatore di Il Mio Geniotto. Con oltre 10 anni di esperienza nell&apos;educazione italiana e nella tecnologia applicata all&apos;apprendimento, Marco si dedica a rendere lo studio accessibile a tutti gli studenti italiani.</p>
+                            <p className="font-black text-slate-800 text-sm">wolf.G AI</p>
+                            <p className="text-xs text-slate-500 font-medium mt-1">Team editoriale e sviluppatore di Il Mio Geniotto, dedicato a rendere lo studio accessibile a tutti gli studenti italiani.</p>
                         </div>
                     </div>
                 </div>

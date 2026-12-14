@@ -1,8 +1,33 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import AdSenseDisplay from "./AdSenseDisplay";
+import {
+    CONSENT_UPDATED_EVENT,
+    getStoredConsent,
+    isEditorialAdRoute,
+} from "@/lib/consent";
 
 export default function StickyAdBanner() {
+    const pathname = usePathname();
+    const [canServeAds, setCanServeAds] = useState(false);
+
+    useEffect(() => {
+        const updateEligibility = () => {
+            const stored = getStoredConsent();
+            setCanServeAds(stored?.advertising === true && isEditorialAdRoute(pathname));
+        };
+
+        updateEligibility();
+        window.addEventListener(CONSENT_UPDATED_EVENT, updateEligibility);
+        return () => {
+            window.removeEventListener(CONSENT_UPDATED_EVENT, updateEligibility);
+        };
+    }, [pathname]);
+
+    if (!canServeAds) return null;
+
     return (
         <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="max-w-4xl mx-auto">

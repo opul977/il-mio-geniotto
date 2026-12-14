@@ -25,22 +25,36 @@ export default function PrivacyPage() {
                                 Raccogliamo dati minimi necessari per il funzionamento del servizio:
                             </p>
                             <ul className="list-disc pl-6 mt-2 space-y-2">
-                                <li>Informazioni di autenticazione (tramite Google Auth o registrazione diretta).</li>
-                                <li>Cronologia delle chat (per permetterti di ritrovare i tuoi compiti).</li>
-                                <li>Dati tecnici anonimi (indirizzo IP, tipo di browser) per fini statistici e di sicurezza.</li>
+                                <li>Informazioni di autenticazione (tramite Google OAuth o registrazione diretta con nome, email e password cifrata su database Supabase).</li>
+                                <li>Messaggi e immagini inviati in chat, elaborati tramite API Google Gemini per generare le risposte; la cronologia delle conversazioni è salvata sul database Supabase (associata all&apos;account utente o all&apos;indirizzo IP per gli ospiti) e nella memoria locale del browser (<code>localStorage</code>).</li>
+                                <li>Dati tecnici (indirizzo IP per la gestione del limite giornaliero dei gettoni per gli utenti ospiti e per la sicurezza del servizio).</li>
                             </ul>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-black text-slate-800 mb-3">3. Google AdSense</h2>
+                            <h2 className="text-xl font-black text-slate-800 mb-3">3. Google AdSense e Tutela dei Minori</h2>
                             <p>
-                                Utilizziamo Google AdSense per mostrare annunci pubblicitari sul nostro sito. Google, come fornitore di terze parti,
-                                utilizza i cookie per pubblicare annunci in base alle precedenti visite dell&apos;utente a questo o ad altri siti web.
+                                Utilizziamo Google AdSense per mostrare annunci pubblicitari esclusivamente sulle pagine con contenuti
+                                editoriali e solo dopo che l&apos;utente ha espresso il proprio consenso tramite il banner cookie.
+                                Le schermate di chat privata, login, registrazione e amministrazione sono escluse dalla pubblicità.
                             </p>
                             <p className="mt-2">
-                                L&apos;uso dei cookie per la pubblicità da parte di Google consente a Google e ai suoi partner di pubblicare annunci per i tuoi utenti
-                                in base alla loro visita ai tuoi siti e/o ad altri siti su Internet. Gli utenti possono scegliere di disattivare la pubblicità
-                                personalizzata visitando le <a href="https://www.google.com/settings/ads" className="text-primary underline">Impostazioni annunci</a>.
+                                Poiché il servizio comprende percorsi dedicati anche agli studenti della scuola primaria, il sito richiede
+                                l&apos;erogazione di annunci non personalizzati. Puoi gestire le impostazioni pubblicitarie di Google
+                                visitando le{" "}
+                                <a
+                                    href="https://adssettings.google.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-primary underline"
+                                >
+                                    Impostazioni annunci
+                                </a>{" "}
+                                e consultare la nostra{" "}
+                                <a href="/cookie-policy" className="text-primary underline">
+                                    Cookie Policy
+                                </a>
+                                .
                             </p>
                         </section>
 
@@ -102,7 +116,7 @@ export default function PrivacyPage() {
                         </section>
 
                         <p className="text-sm italic pt-8 border-t border-slate-100">
-                            Ultimo aggiornamento: 9 Maggio 2026
+                            Ultimo aggiornamento: 11 Dicembre 2026
                         </p>
                     </div>
                 </div>

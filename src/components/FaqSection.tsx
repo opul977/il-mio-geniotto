@@ -17,7 +17,7 @@ const faqs = [
     },
     {
         question: "Come funzionano i gettoni (prove rimaste)?",
-        answer: "Ogni interazione con Geniotto consuma una &apos;prova&apos;. Forniamo dei gettoni omaggio ogni giorno. Se finiscono, è possibile ottenerne altri guardando un breve annuncio sponsorizzato, permettendoci di mantenere il servizio gratuito per tutti."
+        answer: "Ogni interazione con Geniotto consuma un gettone. Forniamo dei gettoni omaggio ogni giorno che si ricaricano automaticamente a mezzanotte."
     },
     {
         question: "I dati e le foto caricate sono al sicuro?",

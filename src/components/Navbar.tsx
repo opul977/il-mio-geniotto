@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
-import RewardAdModal from "./RewardAdModal";
 
 
 
@@ -62,8 +61,7 @@ const ExpandingAction = ({ as: Tag = "button", href, onClick, target, rel, icon,
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const [isRewardModalOpen, setIsRewardModalOpen] = useState(false);
-    const { data: session, update } = useSession();
+    const { data: session } = useSession();
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 p-4 md:p-6">
@@ -143,15 +141,6 @@ export default function Navbar() {
                             className="bg-amber-100 hover:bg-amber-200 text-amber-700 h-[44px] w-[44px] rounded-[16px]"
                         />
 
-                        <ExpandingAction 
-                            as="button"
-                            onClick={() => setIsRewardModalOpen(true)}
-                            icon="💎"
-                            text="Gettoni"
-                            expandClass="hover:w-[110px]"
-                            className="bg-emerald-500 hover:bg-emerald-600 text-white h-[44px] w-[44px] rounded-[16px] animate-pulse hover:animate-none"
-                        />
-
                         {session ? (
                             <div className="flex items-center gap-2 xl:gap-4">
                                 <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-2xl border border-slate-100">
@@ -186,12 +175,6 @@ export default function Navbar() {
 
                 {/* Mobile Actions (Visible only on small screens to fill the void) */}
                 <div className="flex md:hidden items-center gap-2 ml-auto mr-4">
-                    <button 
-                        onClick={() => setIsRewardModalOpen(true)}
-                        className="w-10 h-10 bg-emerald-500 text-white rounded-xl flex items-center justify-center shadow-lg animate-pulse"
-                    >
-                        💎
-                    </button>
                     {!session && (
                         <Link href="/auth/login" className="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg">
                             🚀
@@ -265,14 +248,6 @@ export default function Navbar() {
                     )}
                 </div>
             )}
-
-            <RewardAdModal
-                isOpen={isRewardModalOpen}
-                onClose={() => setIsRewardModalOpen(false)}
-                onReward={() => {
-                    update();
-                }}
-            />
         </nav>
     );
 }

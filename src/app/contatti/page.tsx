@@ -77,10 +77,7 @@ export default function ContattiPage() {
                         <div>
                             <h3 className="text-xl font-black text-slate-800 mb-2">Dati Aziendali</h3>
                             <p className="text-slate-600 font-medium mb-1">
-                                <strong>wolf.G AI di Marco Gennari</strong>
-                            </p>
-                            <p className="text-slate-500 font-medium text-sm mb-0.5">
-                                P.IVA: 12345678901
+                                <strong>wolf.G AI</strong>
                             </p>
                             <p className="text-slate-500 font-medium text-sm mb-0.5">
                                 Sede legale: Milano, Italia
@@ -138,10 +135,10 @@ export default function ContattiPage() {
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
                             <h4 className="font-black text-slate-800 text-lg mb-2">Come funziona il limite di gettoni giornaliero?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                Ogni utente gratuito riceve 5.000 gettoni al giorno. I gettoni vengono consumati in base
-                                alla lunghezza delle conversazioni. Il limite si resetta automaticamente ogni notte a
-                                mezzanotte (UTC). Se hai bisogno di un uso intensivo, puoi passare al piano
-                                <strong> Geniotto PRO</strong> con gettoni mensili aumentati.
+                                Ogni utente riceve <strong>10 gettoni gratuiti al giorno</strong> (1 gettone per messaggio
+                                inviato al tutor). Il limite si resetta automaticamente ogni giorno alla mezzanotte
+                                (ora italiana). Se termini i gettoni della giornata, puoi tornare il giorno successivo
+                                per avere nuovamente i 10 gettoni giornalieri.
                             </p>
                         </div>
 
@@ -188,10 +185,8 @@ export default function ContattiPage() {
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
                             <h4 className="font-black text-slate-800 text-lg mb-2">Geniotto è disponibile su smartphone?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                Sì! L&apos;app ufficiale <strong>Il Mio Geniotto</strong> è disponibile per
-                                dispositivi <strong>Android</strong> sul Google Play Store. Puoi usarla da smartphone
-                                e tablet, con la stessa esperienza del sito web, ottimizzata per schermi touch.
-                                La versione iOS è in fase di sviluppo.
+                                Sì! Puoi usare <strong>Il Mio Geniotto</strong> direttamente dal browser di smartphone
+                                e tablet, con un&apos;interfaccia ottimizzata per schermi touch.
                             </p>
                         </div>
 

@@ -26,7 +26,7 @@ export default function ArticlePage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-6 leading-tight">
                             La Tecnica del Pomodoro: Come Raddoppiare la Concentrazione
                         </h1>
-                        <p className="text-slate-400 font-bold text-sm">Pubblicato ad Aprile 2026 • Tempo di lettura: 8 min • Di Marco Gennari</p>
+                        <p className="text-slate-400 font-bold text-sm">Pubblicato ad Aprile 2026 • Tempo di lettura: 8 min • Di wolf.G AI</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -69,7 +69,7 @@ export default function ArticlePage() {
                                 <li><strong>Pianifica prima di iniziare:</strong> Prima di avviare il timer, elenca i compiti della giornata e stima quanti pomodori richiederà ciascuno. Questa stima, anche se imprecisa all&apos;inizio, ti aiuta a sviluppare una consapevolezza realistica dei tempi di studio.</li>
                                 <li><strong>Elimina le distrazioni in modo attivo:</strong> Metti il telefono in modalità aereo o in un&apos;altra stanza. Chiudi le schede del browser non pertinenti. Avvisa familiari o coinquilini che per i prossimi 25 minuti non sei disponibile. L&apos;ambiente fisico ha un impatto enorme sulla qualità dell&apos;attenzione.</li>
                                 <li><strong>Lavora con concentrazione totale:</strong> Se durante il pomodoro ti viene in mente qualcosa di urgente (una commissione, un messaggio da inviare), non fermarti. Scrivi la cosa su un foglio di carta e torna immediatamente al lavoro. Elaborerai il pensiero durante la pausa.</li>
-                                <li><strong>Usa la pausa in modo consapevole:</strong> I 5 minuti di pausa devono essere fisicamente distaccanti. Alzati dalla sedia, muoviti, guarda lontano per riposare gli occhi. Evita assolutamente di controllare i social media: è dimostrato che questa attività non è riposante per il cervello, al contrario è altamente stimolante e rende difficile riprendere la concentrazione.</li>
+                                <li><strong>Usa la pausa in modo consapevole:</strong> I 5 minuti di pausa devono essere fisicamente distaccanti. Alzati dalla sedia, muoviti, guarda lontano per riposare gli occhi. Evita assolutamente di controllare i social media: questa attività non è riposante per il cervello, al contrario è altamente stimolante e rende difficile riprendere la concentrazione.</li>
                                 <li><strong>Dopo quattro pomodori, ricompensati:</strong> La pausa lunga di 15-30 minuti è sacra. Usala per fare qualcosa di piacevole: una passeggiata, uno spuntino, una musica che ti piace. Questo rinforzo positivo è essenziale per rendere la tecnica sostenibile nel lungo periodo.</li>
                                 <li><strong>Traccia i tuoi pomodori:</strong> Tenere un registro giornaliero dei pomodori completati è uno degli aspetti più potenti della tecnica. Vedere concretamente quante sessioni di studio hai completato in una settimana ti dà una misura obiettiva dell&apos;impegno e ti aiuta a identificare i momenti della giornata in cui sei più produttivo.</li>
                             </ul>
@@ -114,8 +114,8 @@ export default function ArticlePage() {
                             👨‍🏫
                         </div>
                         <div>
-                            <p className="font-black text-slate-800 text-sm">Marco Gennari</p>
-                            <p className="text-xs text-slate-500 font-medium mt-1">Educatore digitale e fondatore di Il Mio Geniotto. Con oltre 10 anni di esperienza nell&apos;educazione italiana e nella tecnologia applicata all&apos;apprendimento, Marco si dedica a rendere lo studio accessibile a tutti gli studenti italiani.</p>
+                            <p className="font-black text-slate-800 text-sm">wolf.G AI</p>
+                            <p className="text-xs text-slate-500 font-medium mt-1">Team editoriale e sviluppatore di Il Mio Geniotto, dedicato a rendere lo studio accessibile a tutti gli studenti italiani.</p>
                         </div>
                     </div>
                 </div>

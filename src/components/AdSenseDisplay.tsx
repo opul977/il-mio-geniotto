@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import {
+    CONSENT_UPDATED_EVENT,
+    getStoredConsent,
+    isEditorialAdRoute,
+} from "@/lib/consent";
 
 interface AdSenseDisplayProps {
     type?: 'square' | 'horizontal' | 'vertical';
@@ -8,16 +14,36 @@ interface AdSenseDisplayProps {
 }
 
 export default function AdSenseDisplay({ type = 'square', slot = "2038476836" }: AdSenseDisplayProps) {
+    const pathname = usePathname();
     const hasLoaded = useRef(false);
+    const [canServeAds, setCanServeAds] = useState(false);
 
     useEffect(() => {
+        const updateEligibility = () => {
+            const stored = getStoredConsent();
+            setCanServeAds(stored?.advertising === true && isEditorialAdRoute(pathname));
+        };
+
+        updateEligibility();
+        window.addEventListener(CONSENT_UPDATED_EVENT, updateEligibility);
+        return () => {
+            window.removeEventListener(CONSENT_UPDATED_EVENT, updateEligibility);
+        };
+    }, [pathname]);
+
+    useEffect(() => {
+        if (!canServeAds) {
+            hasLoaded.current = false;
+            return;
+        }
         let isMounted = true;
-        
+
         const initAd = () => {
-            if (isMounted) {
+            if (isMounted && !hasLoaded.current) {
                 try {
-                    // @ts-expect-error adsbygoogle global
-                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                    window.adsbygoogle = window.adsbygoogle || [];
+                    window.adsbygoogle.requestNonPersonalizedAds = 1;
+                    window.adsbygoogle.push({});
                     hasLoaded.current = true;
                 } catch (error) {
                     console.error("Errore AdSense:", error);
@@ -25,18 +51,14 @@ export default function AdSenseDisplay({ type = 'square', slot = "2038476836" }:
             }
         };
 
-        // Small delay to ensure the script has time to initialize after interactive
-        const timer = setTimeout(() => {
-            if (!hasLoaded.current) {
-                initAd();
-            }
-        }, 100);
-
+        const timer = setTimeout(initAd, 150);
         return () => {
             isMounted = false;
             clearTimeout(timer);
         };
-    }, []);
+    }, [canServeAds]);
+
+    if (!canServeAds) return null;
 
     const isHorizontal = type === 'horizontal';
     const isVertical = type === 'vertical';
@@ -50,24 +72,6 @@ export default function AdSenseDisplay({ type = 'square', slot = "2038476836" }:
                 <span className="text-[9px] text-indigo-900 font-black uppercase tracking-[0.2em]">Spazio Sponsor</span>
             </div>
 
-            {/* Fallback promozionale animato sempre presente sotto */}
-            <div className="flex flex-col items-center justify-center text-center p-4 space-y-3 z-0">
-                <div className="w-14 h-14 rounded-2xl bg-white shadow-md border border-indigo-100 flex items-center justify-center text-2xl animate-bounce">
-                    ✨🤖
-                </div>
-                <div className="space-y-1 max-w-xs">
-                    <h4 className="font-black text-slate-800 text-sm">Geniotto Premium Partner</h4>
-                    <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                        Compiti facili e spiegazioni magiche ogni giorno. Grazie per supportare il nostro progetto! ❤️
-                    </p>
-                </div>
-                <div className="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-xs px-3 py-1 rounded-full border border-indigo-100/80 text-[10px] font-black text-indigo-600 shadow-xs">
-                    <span>🌟</span>
-                    <span>Studio Smart & Semplice</span>
-                </div>
-            </div>
-
-            {/* Inserimento AdSense sopra */}
             <ins className="adsbygoogle z-10 w-full"
                 style={{ 
                     display: "block", 

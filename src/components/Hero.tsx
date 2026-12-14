@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import RewardAdModal from "./RewardAdModal";
-import { useSession } from "next-auth/react";
 import dynamic from "next/dynamic";
 
 // Caricamento dinamico per evitare SSR del canvas
@@ -26,8 +24,6 @@ const messages = [
 
 export default function Hero() {
     const [messageIndex, setMessageIndex] = useState(0);
-    const [isRewardModalOpen, setIsRewardModalOpen] = useState(false);
-    const { update } = useSession();
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -85,14 +81,6 @@ export default function Hero() {
                         <Link href="/come-funziona" className="glass px-8 py-5 rounded-[2rem] text-lg font-black hover:bg-white hover:border-primary/20 transition-all border border-transparent flex items-center justify-center text-slate-800">
                             Come funziona
                         </Link>
-
-                        <button
-                            onClick={() => setIsRewardModalOpen(true)}
-                            className="bg-emerald-50 border-2 border-emerald-100 text-emerald-600 px-8 py-5 rounded-[2rem] text-lg font-black hover:bg-emerald-100 transition-all flex items-center justify-center gap-2 group animate-pulse hover:animate-none"
-                        >
-                            <span className="text-xl group-hover:scale-125 transition-transform">💎</span>
-                            Gettoni Gratis
-                        </button>
                     </div>
 
                 </div>
@@ -113,13 +101,6 @@ export default function Hero() {
                     <ParticleEmoji />
                 </div>
             </div>
-            <RewardAdModal
-                isOpen={isRewardModalOpen}
-                onClose={() => setIsRewardModalOpen(false)}
-                onReward={() => {
-                    update();
-                }}
-            />
         </section>
     );
 }

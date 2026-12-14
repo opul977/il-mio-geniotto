@@ -26,7 +26,7 @@ export default function ArticlePage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-6 leading-tight">
                             DSA e Intelligenza Artificiale: Una Rivoluzione per l&apos;Apprendimento
                         </h1>
-                        <p className="text-slate-400 font-bold text-sm">Pubblicato ad Aprile 2026 • Tempo di lettura: 9 min • Di Marco Gennari</p>
+                        <p className="text-slate-400 font-bold text-sm">Pubblicato ad Aprile 2026 • Tempo di lettura: 9 min • Di wolf.G AI</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -40,7 +40,7 @@ export default function ArticlePage() {
                                 I Disturbi Specifici dell&apos;Apprendimento — comunemente abbreviati in DSA — comprendono un insieme di condizioni neurologiche che influenzano la capacità di leggere (dislessia), scrivere correttamente (disortografia e disgrafia) e fare calcoli matematici (discalculia). Secondo i dati del Ministero dell&apos;Istruzione italiano, circa il 5-6% degli studenti italiani presenta una diagnosi di DSA certificata, ma si stima che molti altri casi rimangano non diagnosticati, soprattutto nelle aree meno servite.
                             </p>
                             <p>
-                                È fondamentale chiarire fin dall&apos;inizio cosa i DSA NON sono: non sono una forma di pigrizia, non sono un deficit di intelligenza e non dipendono da problemi famigliari o educativi. Al contrario, numerose ricerche mostrano che molte persone con dislessia presentano capacità di pensiero visivo-spaziale, creativo e divergente significativamente superiori alla media. Albert Einstein, Leonardo da Vinci, Steve Jobs e Richard Branson sono tra le figure storiche e contemporanee per cui viene documentato o ipotizzato un profilo neurodivergente.
+                                È fondamentale chiarire fin dall&apos;inizio cosa i DSA NON sono: non sono una forma di pigrizia, non sono un deficit di intelligenza e non dipendono da problemi famigliari o educativi. Al contrario, molte persone con dislessia sviluppano spiccati punti di forza nel pensiero visivo-spaziale, creativo e divergente. Albert Einstein, Leonardo da Vinci, Steve Jobs e Richard Branson sono tra le figure storiche e contemporanee per cui viene documentato o ipotizzato un profilo neurodivergente.
                             </p>
                             <p>
                                 Il problema non è nel cervello di questi studenti: è nella rigidità del sistema scolastico, costruito per secoli attorno alla parola scritta come unico canale valido di conoscenza. Un ragazzo con dislessia grave che riesce a comprendere perfettamente un concetto fisico ma non riesce a leggerlo sul libro di testo non ha un problema di fisica: ha un problema di accessibilità al testo.
@@ -116,8 +116,8 @@ export default function ArticlePage() {
                             👨‍🏫
                         </div>
                         <div>
-                            <p className="font-black text-slate-800 text-sm">Marco Gennari</p>
-                            <p className="text-xs text-slate-500 font-medium mt-1">Educatore digitale e fondatore di Il Mio Geniotto. Con oltre 10 anni di esperienza nell&apos;educazione italiana e nella tecnologia applicata all&apos;apprendimento, Marco si dedica a rendere lo studio accessibile a tutti gli studenti italiani.</p>
+                            <p className="font-black text-slate-800 text-sm">wolf.G AI</p>
+                            <p className="text-xs text-slate-500 font-medium mt-1">Team editoriale e sviluppatore di Il Mio Geniotto, dedicato a rendere lo studio accessibile a tutti gli studenti italiani.</p>
                         </div>
                     </div>
                 </div>

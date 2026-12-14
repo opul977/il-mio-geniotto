@@ -14,14 +14,14 @@ export default function TerminiPage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight leading-tight mb-4">
                             Termini e Condizioni
                         </h1>
-                        <p className="text-slate-500 font-medium">Ultimo aggiornamento: Aprile 2026</p>
+                        <p className="text-slate-500 font-medium">Ultimo aggiornamento: 11 Dicembre 2026</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">1. Accettazione dei Termini</h2>
                             <p>
-                                Accedendo e utilizzando il sito web web (&quot;Geniotto AI&quot;, &quot;ilmiogeniotto.it&quot;), si accettano i presenti Termini e Condizioni di utilizzo. Qualora non si sia d&apos;accordo con tali termini, si prega di non utilizzare i nostri servizi.
+                                Accedendo e utilizzando il sito web (&quot;Geniotto AI&quot;, &quot;ilmiogeniotto.it&quot;), si accettano i presenti Termini e Condizioni di utilizzo. Qualora non si sia d&apos;accordo con tali termini, si prega di non utilizzare i nostri servizi.
                             </p>
                         </section>
 
@@ -35,14 +35,14 @@ export default function TerminiPage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">3. Limitazioni d&apos;uso (Per i Minori)</h2>
                             <p>
-                                L&apos;utilizzo di Geniotto da parte di minori deve essere supervisionato da un genitore o da un tutore legale. Gli utenti non sono autorizzati a utilizzare il servizio per generare e inviare contenuti illegali, diffamatori o a violare l&apos;integrità del sistema.
+                                L&apos;utilizzo di Geniotto da parte di minori deve avvenire sotto la supervisione e con il consenso di un genitore o di un tutore legale, nel rispetto della normativa vigente. Gli utenti non sono autorizzati a utilizzare il servizio per generare o inviare contenuti illegali, diffamatori, offensivi o per violare l&apos;integrità del sistema.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Acquisto Gettoni e Rimborsi</h2>
+                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Gettoni Giornalieri e Accesso al Servizio</h2>
                             <p>
-                                La piattaforma offre una quantità limitata di gettoni giornalieri gratuiti. Nel caso l&apos;utente decida di acquistare pacchetti (&quot;PRO&quot;) per aumentare il limite di interazioni, tali acquisti sono considerati definitivi e vincolanti. Le politiche di rimborso seguiranno le direttive standard dell&apos;Unione Europea relative ai beni digitali consumabili.
+                                La piattaforma è attualmente accessibile gratuitamente e offre un limite giornaliero di gettoni per le interazioni con il tutor AI (10 gettoni giornalieri gratuiti per gli utenti ospiti e per gli account registrati). Non sono attualmente attivi piani a pagamento o acquisti di pacchetti aggiuntivi.
                             </p>
                         </section>
 
@@ -56,7 +56,7 @@ export default function TerminiPage() {
                          <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">6. Modifiche ai Termini</h2>
                             <p>
-                                Ci riserviamo il diritto, a nostra esclusiva discrezione, di modificare o sostituire i presenti Termini. È responsabilità dell&apos;utente controllare periodicamente questa pagina per verificare eventuali modifiche. L&apos;uso continuato del servizio dopo l&apos;aggiornamento costituisce l&apos;accettazione dei nuovi Termini.
+                                Ci riserviamo il diritto di aggiornare o modificare i presenti Termini. Le eventuali modifiche saranno pubblicate su questa pagina con l&apos;indicazione della data di aggiornamento; qualora l&apos;utente non intenda accettare i nuovi Termini, è invitato a interrompere l&apos;utilizzo del servizio.
                             </p>
                         </section>
                     </div>

@@ -26,7 +26,7 @@ export default function ArticlePage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-6 leading-tight">
                             Perché le 'Lingue Morte' Sono Più Vive Che Mai: Il Valore Moderno di Latino e Greco
                         </h1>
-                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Ottobre 2026 • Tempo di lettura: 8 min • Di Marco Gennari</p>
+                        <p className="text-slate-400 font-bold text-sm">Pubblicato a Ottobre 2026 • Tempo di lettura: 8 min • Di wolf.G AI</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -47,12 +47,12 @@ export default function ArticlePage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">Il DNA lessicale della medicina, del diritto e della scienza moderna</h2>
                             <p>
-                                Oltre l'80% del vocabolario specialistico delle scienze contemporanee — dalla neurologia al diritto internazionale, dalla farmacologia all'informatica — affonda le sue radici direttamente nel greco e nel latino:
+                                Gran parte del vocabolario specialistico delle scienze contemporanee — dalla neurologia al diritto internazionale, dalla farmacologia all'informatica — affonda le sue radici direttamente nel greco e nel latino:
                             </p>
                             <ul className="list-disc pl-6 space-y-3">
                                 <li><strong>Precisione terminologica:</strong> Comprendere l'etimologia di una parola (es. 'diagnosi', 'giurisprudenza', 'fotosintesi') permette di capire all'istante il significato di migliaia di concetti senza doverli imparare a memoria.</li>
                                 <li><strong>Padronanza straordinaria dell'italiano:</strong> Chi traduce dai classici acquisisce una sensibilità lessicale, una ricchezza di sfumature e una padronanza sintattica che si riflettono immediatamente nella qualità dei temi, dei saggi e dell'eloquio pubblico.</li>
-                                <li><strong>Ponte verso le lingue moderne:</strong> Il latino è la radice diretta di tutte le lingue neolatine (italiano, francese, spagnolo, portoghese, romeno) e ha influenzato oltre il 60% del vocabolario colto della lingua inglese.</li>
+                                <li><strong>Ponte verso le lingue moderne:</strong> Il latino è la radice diretta di tutte le lingue neolatine (italiano, francese, spagnolo, portoghese, romeno) e ha influenzato in modo significativo il vocabolario colto della lingua inglese.</li>
                             </ul>
                         </section>
 
@@ -86,8 +86,8 @@ export default function ArticlePage() {
                             👨‍🏫
                         </div>
                         <div>
-                            <p className="font-black text-slate-800 text-sm">Marco Gennari</p>
-                            <p className="text-xs text-slate-500 font-medium mt-1">Educatore digitale e fondatore di Il Mio Geniotto. Con oltre 10 anni di esperienza nell&apos;educazione italiana e nella tecnologia applicata all&apos;apprendimento, Marco si dedica a rendere lo studio accessibile a tutti gli studenti italiani.</p>
+                            <p className="font-black text-slate-800 text-sm">wolf.G AI</p>
+                            <p className="text-xs text-slate-500 font-medium mt-1">Team editoriale e sviluppatore di Il Mio Geniotto, dedicato a rendere lo studio accessibile a tutti gli studenti italiani.</p>
                         </div>
                     </div>
                 </div>
