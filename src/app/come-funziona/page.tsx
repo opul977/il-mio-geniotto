@@ -5,22 +5,22 @@ export default function HowItWorks() {
     const steps = [
         {
             number: "01",
-            title: "Chiedi tutto quello che vuoi",
-            description: "Puoi scrivere una domanda difficile, incollare un testo lungo o descrivere un esercizio che non capisci. L'IA è pronta a leggerti!",
+            title: "Scrivi un dubbio o carica una foto",
+            description: "Puoi scrivere una domanda, incollare un testo oppure caricare la foto di un esercizio o degli appunti, scegliendo il tuo livello scolastico.",
             icon: "✍️",
             color: "from-blue-400 to-indigo-600 shadow-blue-200"
         },
         {
             number: "02",
-            title: "L'IA analizza e semplifica",
-            description: "In pochi secondi, il nostro Super Tutor scompone il problema in parti piccolissime e facili da capire, proprio come un gioco.",
+            title: "Analisi guidata per livello",
+            description: "Il sistema scompone l'esercizio in passaggi chiari e adattati al linguaggio di Scuola Primaria, Media o Superiore.",
             icon: "🧠",
             color: "from-emerald-400 to-teal-600 shadow-emerald-200"
         },
         {
             number: "03",
-            title: "Impari divertendoti",
-            description: "Ricevi una risposta chiara, piena di esempi e incoraggiamento. Non avrai solo la soluzione, ma capirai come arrivarci da solo!",
+            title: "Verifica e consolida il metodo",
+            description: "Ricevi una spiegazione con esempi pratici e puoi fare altre domande di approfondimento, ricordando di verificare sempre sui tuoi libri di testo.",
             icon: "🚀",
             color: "from-amber-400 to-orange-600 shadow-amber-200"
         }
@@ -33,12 +33,11 @@ export default function HowItWorks() {
             <section className="pt-44 pb-32 px-6">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-24">
-                        <h1 className="text-6xl md:text-8xl font-black text-slate-900 mb-6 tracking-tighter">
-                            Come funziona il <span className="text-gradient italic">Magico Tutor?</span>
+                        <h1 className="text-5xl md:text-7xl font-black text-slate-900 mb-6 tracking-tighter">
+                            Come funziona <span className="text-gradient italic">Il Mio Geniotto</span>
                         </h1>
-                        <p className="text-2xl text-slate-500 font-bold max-w-3xl mx-auto uppercase tracking-tight">
-                            Abbiamo creato un&apos;intelligenza artificiale che non ti dà solo la risposta,
-                            ma ti insegna a ragionare. Ecco <span className="text-primary font-black">Geniotto</span> in 3 semplici passi! ✨
+                        <p className="text-xl text-slate-500 font-bold max-w-3xl mx-auto">
+                            Un assistente allo studio basato sull&apos;intelligenza artificiale che ti aiuta a capire i passaggi invece di darti solo il risultato finale. Ecco come funziona in 3 passi. ✨
                         </p>
                     </div>
 

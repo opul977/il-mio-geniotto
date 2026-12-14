@@ -18,8 +18,8 @@ const messages = [
     "Ciao, sono Geniotto! 👋",
     "Vuoi imparare con me? 🚀",
     "Quale compito facciamo oggi? 📚",
-    "Sono il tuo amico geniale! 🧠",
-    "I compiti? Una passeggiata! 🍦"
+    "Sono qui per aiutarti a ragionare! 🧠",
+    "Studiamo insieme passo dopo passo! 📚"
 ];
 
 export default function Hero() {
@@ -61,7 +61,7 @@ export default function Hero() {
                     </h1>
 
                     <p className="text-xl md:text-2xl text-slate-500 font-bold max-w-lg mx-auto lg:mx-0 leading-tight">
-                        Il tuo amico <span className="text-primary underline decoration-4 underline-offset-4">Geniotto</span> ti spiega il perché di ogni cosa. ✨
+                        Carica una foto o scrivi un dubbio: <span className="text-primary underline decoration-4 underline-offset-4">Geniotto</span> ti guida passo dopo passo in base alla tua classe. ✨
                     </p>
 
                     <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">

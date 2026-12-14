@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function GuidaIaStudioPage() {
     return (
@@ -33,36 +34,36 @@ export default function GuidaIaStudioPage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">1. Non chiedere la soluzione, chiedi il metodo</h2>
                             <p>
-                                Il segreto per usare Geniotto al meglio non è scrivere *&quot;Dammi la soluzione di questo problema&quot;*, ma chiedere *&quot;Spiegami i passaggi logici per arrivare a questa soluzione&quot;*. Quando capisci il **perché** di un passaggio, quel concetto rimarrà impresso nella tua memoria a lungo termine.
+                                Il segreto per usare Geniotto al meglio non è scrivere <em>&quot;Dammi la soluzione di questo problema&quot;</em>, ma provare prima un proprio svolgimento e chiedere <em>&quot;Spiegami i passaggi logici per capire dove ho sbagliato&quot;</em>. Quando capisci il <strong>perché</strong> di un passaggio, il metodo resta più facilmente nella memoria a lungo termine.
                             </p>
                         </section>
 
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">2. Il riassunto interattivo</h2>
                             <p>
-                                Hai un capitolo di storia di 10 pagine? Chiedi a Geniotto di riassumere i punti chiave. Ma non fermarti qui: prova a dirgli *&quot;Adesso fammi 3 domande su quello che hai riassunto per vedere se ho capito&quot;*. Questo trasforma lo studio da passivo ad attivo.
+                                Hai un capitolo di storia di 10 pagine? Chiedi a Geniotto di aiutarti a individuare i concetti chiave. Poi metti alla prova la tua comprensione provando a rispondere a domande mirate: <em>&quot;Adesso fammi 3 domande su quello che ho studiato per vedere se ho capito&quot;</em>. Questo trasforma lo studio da passivo ad attivo.
                             </p>
                         </section>
 
                         <section className="bg-primary/5 p-8 rounded-3xl border border-primary/10">
                             <h2 className="text-2xl font-black text-slate-800 mb-4">3. Spiegazioni Multi-Livello</h2>
                             <p>
-                                Uno dei superpoteri dell&apos;IA è la capacità di semplificare. Se un concetto di fisica sembra indecifrabile, chiedi a Geniotto in modalità **Primaria**. Una volta capito il concetto base, passa alla modalità **Media** o **Superiori** per aggiungere i dettagli tecnici. È come avere tre tutor diversi in uno!
+                                Se un concetto sembra troppo complesso, puoi selezionare nella chat il livello <strong>Primaria</strong> per ottenere una spiegazione più semplice, e poi passare a <strong>Media</strong> o <strong>Superiori</strong> per approfondire la terminologia e i dettagli tecnici.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. La Sicurezza Prima di Tutto</h2>
+                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Verifica sempre sui tuoi libri</h2>
                             <p>
-                                Ricorda sempre che l&apos;IA è un supporto, non un sostituto dei tuoi libri o dei tuoi professori. Usa Geniotto per sbloccarti quando sei solo a casa e non riesci a procedere, ma verifica sempre i fatti storici e le date importanti sui tuoi testi scolastici.
+                                Ricorda sempre che l&apos;IA è un supporto e può commettere errori su date, calcoli o fonti. Usa Geniotto per sbloccarti quando studi da solo, ma verifica sempre le informazioni importanti sui tuoi testi scolastici e confrontati con i tuoi insegnanti.
                             </p>
                         </section>
 
                         <div className="pt-12 border-t border-slate-100 flex flex-col items-center">
                             <h3 className="text-xl font-black text-slate-800 mb-4">Pronto a iniziare? 🚀</h3>
-                            <a href="/chat" className="bg-primary text-white px-8 py-4 rounded-2xl font-black shadow-lg hover:scale-105 active:scale-95 transition-all">
+                            <Link href="/chat" className="bg-primary text-white px-8 py-4 rounded-2xl font-black shadow-lg hover:scale-105 active:scale-95 transition-all">
                                 PROVA GENIOTTO ORA 🐺
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>

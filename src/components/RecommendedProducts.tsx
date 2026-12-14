@@ -75,17 +75,17 @@ export default function RecommendedProducts({ layout = 'grid' }: RecommendedProd
 
                                 <div className={`flex items-center justify-between ${isMini ? 'mt-1' : 'mt-auto'}`}>
                                     <div className="flex flex-col">
-                                        <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest">Prezzo</span>
-                                        <span className={`font-black text-slate-800 ${isMini ? 'text-md' : 'text-2xl'}`}>{product.price}</span>
+                                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Amazon</span>
+                                        <span className={`font-bold text-slate-700 ${isMini ? 'text-xs' : 'text-sm'}`}>Vedi prezzo sul sito</span>
                                     </div>
                                     <a 
                                         href={product.affiliateUrl}
                                         target="_blank"
-                                        rel="noopener noreferrer"
+                                        rel="noopener noreferrer nofollow sponsored"
                                         className={`bg-slate-900 text-white font-black hover:bg-primary transition-all rounded-xl flex items-center justify-center gap-2 group/btn ${isMini ? 'p-2.5 text-[10px]' : 'px-6 py-4 text-sm'}`}
                                     >
                                         {!isMini && <span>🛒</span>}
-                                        <span>Dettagli</span>
+                                        <span>Vai su Amazon</span>
                                         <svg className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                         </svg>
@@ -96,13 +96,11 @@ export default function RecommendedProducts({ layout = 'grid' }: RecommendedProd
                     ))}
                 </div>
 
-                {!isMini && (
-                    <div className="mt-16 text-center">
-                        <p className="text-[9px] font-black text-slate-300 uppercase tracking-[0.3em] max-w-sm mx-auto">
-                            * Geniotto guadagna una piccola commissione se utilizzi questi link, aiutandoci a restare gratis! ❤️
-                        </p>
-                    </div>
-                )}
+                <div className={`${isMini ? 'mt-4' : 'mt-12'} text-center`}>
+                    <p className="text-xs font-semibold text-slate-600 max-w-xl mx-auto leading-relaxed">
+                        Informativa affiliazione: in qualità di Affiliato Amazon, <strong>wolf.G AI</strong> riceve una piccola commissione sugli acquisti idonei effettuati tramite questi link, senza alcun costo aggiuntivo per te.
+                    </p>
+                </div>
             </div>
         </section>
     );

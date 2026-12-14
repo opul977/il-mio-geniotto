@@ -21,7 +21,7 @@ const faqs = [
     },
     {
         question: "I dati e le foto caricate sono al sicuro?",
-        answer: "La privacy è la nostra priorità. Le immagini caricate vengono elaborate esclusivamente per fornire la risposta e non vengono memorizzate in modo permanente o utilizzate per altri scopi. Rispettiamo rigorosamente le normative sulla protezione dei dati."
+        answer: "I messaggi e le immagini inviati in chat vengono elaborati tramite API Google Gemini per generare la risposta e salvati nella cronologia delle conversazioni su database Supabase e nella memoria locale del browser. Puoi consultare tutti i dettagli sul trattamento e su come richiedere la cancellazione nella nostra Privacy Policy."
     }
 ];
 

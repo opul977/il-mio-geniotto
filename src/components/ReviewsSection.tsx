@@ -13,30 +13,6 @@ interface Review {
     created_at: string;
 }
 
-const FALLBACK_REVIEWS: Review[] = [
-    {
-        id: "f1",
-        user_name: "Mamma Giulia",
-        rating: 5,
-        comment: "Mio figlio di 9 anni ha finalmente capito le frazioni grazie a Geniotto! Spiega tutto in modo chiarissimo, come se fosse un amico.",
-        created_at: "2026-03-10T10:00:00Z",
-    },
-    {
-        id: "f2",
-        user_name: "Marco, 14 anni",
-        rating: 5,
-        comment: "Ho usato Geniotto per ripassare storia prima dell'interrogazione e ho preso 9! Lo consiglio a tutti i miei compagni di classe.",
-        created_at: "2026-03-08T14:30:00Z",
-    },
-    {
-        id: "f3",
-        user_name: "Papà Roberto",
-        rating: 5,
-        comment: "Finalmente uno strumento che aiuta i bambini senza fare i compiti al posto loro. Spiega il ragionamento passo per passo. Fantastico!",
-        created_at: "2026-03-05T09:15:00Z",
-    },
-];
-
 export default function ReviewsSection() {
     const [reviews, setReviews] = useState<Review[]>([]);
     const [name, setName] = useState("");
@@ -59,12 +35,10 @@ export default function ReviewsSection() {
                 .limit(10);
 
             if (error) throw error;
-            // Se il database è vuoto, mostra le recensioni di esempio
-            setReviews(data && data.length > 0 ? data : FALLBACK_REVIEWS);
+            setReviews(data && data.length > 0 ? data : []);
         } catch (error) {
             console.error("Errore nel caricamento delle recensioni:", error);
-            // In caso di errore, mostra sempre le recensioni di fallback
-            setReviews(FALLBACK_REVIEWS);
+            setReviews([]);
         } finally {
             setIsLoading(false);
         }
@@ -130,6 +104,13 @@ export default function ReviewsSection() {
                             {[1, 2, 3].map((i) => (
                                 <div key={i} className="h-32 bg-slate-100 rounded-3xl w-full" />
                             ))}
+                        </div>
+                    ) : reviews.length === 0 ? (
+                        <div className="bg-white/60 glass p-8 rounded-[2rem] border border-white/50 shadow-sm text-center">
+                            <p className="text-slate-600 font-bold mb-2">Non ci sono ancora recensioni pubblicate.</p>
+                            <p className="text-slate-400 text-sm font-medium">
+                                Se hai provato Geniotto, puoi lasciare la tua opinione usando il modulo qui accanto.
+                            </p>
                         </div>
                     ) : (
                         reviews.map((rev) => (

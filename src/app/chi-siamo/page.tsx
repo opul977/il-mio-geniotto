@@ -129,11 +129,11 @@ export default function ChiSiamoPage() {
                             </h2>
                             <div className="grid sm:grid-cols-2 gap-6">
                                 <div className="bg-white/70 p-5 rounded-2xl border border-white/60 shadow-sm">
-                                    <h3 className="font-black text-slate-800 mb-2">🛡️ Sicurezza dei minori</h3>
+                                    <h3 className="font-black text-slate-800 mb-2">🛡️ Attenzione ai minori</h3>
                                     <p className="text-sm">
-                                        Geniotto è progettato per essere sicuro al 100% per bambini e ragazzi.
-                                        Tutti i contenuti sono filtrati, il tono è sempre educativo e rispettoso, e
-                                        nessuna informazione personale viene raccolta dai minori senza consenso dei genitori.
+                                        Geniotto adotta un filtro sulle parole inappropriate nei messaggi e istruzioni
+                                        pensate per mantenere un tono educativo e rispettoso. Per l&apos;utilizzo da parte
+                                        di bambini e minori consigliamo sempre la supervisione di un genitore o tutore.
                                     </p>
                                 </div>
                                 <div className="bg-white/70 p-5 rounded-2xl border border-white/60 shadow-sm">
@@ -155,9 +155,9 @@ export default function ChiSiamoPage() {
                                 <div className="bg-white/70 p-5 rounded-2xl border border-white/60 shadow-sm">
                                     <h3 className="font-black text-slate-800 mb-2">🔒 Privacy e trasparenza</h3>
                                     <p className="text-sm">
-                                        Non vendiamo dati. Non profiliamo studenti per fini pubblicitari. Le conversazioni
-                                        con Geniotto sono private e utilizziamo i dati aggregati solo per migliorare il
-                                        servizio educativo, nel rispetto del GDPR europeo.
+                                        Non vendiamo dati a terze parti e sulle pagine editoriali richiediamo annunci
+                                        non personalizzati. Puoi consultare in ogni momento quali dati vengono trattati
+                                        nella nostra Privacy Policy e nella Cookie Policy.
                                     </p>
                                 </div>
                             </div>

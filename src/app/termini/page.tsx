@@ -21,7 +21,7 @@ export default function TerminiPage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">1. Accettazione dei Termini</h2>
                             <p>
-                                Accedendo e utilizzando il sito web (&quot;Geniotto AI&quot;, &quot;ilmiogeniotto.it&quot;), si accettano i presenti Termini e Condizioni di utilizzo. Qualora non si sia d&apos;accordo con tali termini, si prega di non utilizzare i nostri servizi.
+                                Accedendo e utilizzando il sito web <strong>Il Mio Geniotto</strong> (<code>ilmiogeniotto.it</code>), gestito da <strong>wolf.G AI</strong>, si accettano i presenti Termini e Condizioni di utilizzo. Qualora non si sia d&apos;accordo con tali termini, si prega di non utilizzare i nostri servizi.
                             </p>
                         </section>
 
@@ -40,9 +40,12 @@ export default function TerminiPage() {
                         </section>
 
                         <section>
-                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Gettoni Giornalieri e Accesso al Servizio</h2>
-                            <p>
+                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Gettoni Giornalieri, Pubblicità, Affiliazioni e Donazioni</h2>
+                            <p className="mb-3">
                                 La piattaforma è attualmente accessibile gratuitamente e offre un limite giornaliero di gettoni per le interazioni con il tutor AI (10 gettoni giornalieri gratuiti per gli utenti ospiti e per gli account registrati). Non sono attualmente attivi piani a pagamento o acquisti di pacchetti aggiuntivi.
+                            </p>
+                            <p>
+                                Per sostenere i costi del servizio gratuito, il sito può includere annunci pubblicitari (Google AdSense, caricati sulle pagine editoriali previo consenso), link di affiliazione commerciale verso Amazon (che possono generare una commissione per wolf.G AI senza costi aggiuntivi per l&apos;utente) e un link esterno facoltativo per donazioni volontarie tramite PayPal.
                             </p>
                         </section>
 

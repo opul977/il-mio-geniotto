@@ -25,9 +25,11 @@ export default function CookiePolicyPage() {
                             <h2 className="text-xl font-black text-slate-800 mb-3">Tipi di Cookie e tecnologie che utilizziamo</h2>
                             <ul className="list-disc pl-6 space-y-4 text-slate-600">
                                 <li>
-                                    <strong>Cookie Tecnici / Essenziali:</strong> Necessari per il login, la gestione della sessione di
-                                    autenticazione (NextAuth) e il salvataggio delle tue preferenze sui cookie. Senza questi strumenti,
-                                    l&apos;accesso all&apos;account e la sicurezza del servizio non potrebbero funzionare correttamente.
+                                    <strong>Cookie Tecnici / Essenziali e Archiviazione Locale (<code>localStorage</code>):</strong> I cookie
+                                    tecnici gestiti da NextAuth sono necessari per il login, la sessione di autenticazione e la sicurezza
+                                    dell&apos;account. Le preferenze sul consenso (<code>geniotto_cookie_consent_v1</code>) e la cronologia
+                                    locale delle conversazioni (<code>geniotto_conversations_v2</code>) sono invece memorizzate localmente nel
+                                    browser tramite <code>localStorage</code>.
                                 </li>
                                 <li>
                                     <strong>Tecnologie Pubblicitarie di Terze Parti (Google AdSense):</strong> Attivate{" "}

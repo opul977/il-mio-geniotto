@@ -69,7 +69,7 @@ export default function AdSenseDisplay({ type = 'square', slot = "2038476836" }:
             
             <div className="absolute top-2 left-3 flex items-center gap-1.5 opacity-60">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping"></span>
-                <span className="text-[9px] text-indigo-900 font-black uppercase tracking-[0.2em]">Spazio Sponsor</span>
+                <span className="text-[9px] text-indigo-900 font-black uppercase tracking-[0.2em]">Pubblicità</span>
             </div>
 
             <ins className="adsbygoogle z-10 w-full"

@@ -34,8 +34,8 @@ export default function StickyAdBanner() {
                 <div className="bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl overflow-hidden shadow-sm">
                     <AdSenseDisplay type="horizontal" />
                     <div className="px-4 pb-2 text-center">
-                        <p className="text-[8px] font-black text-slate-300 uppercase tracking-[0.3em]">
-                            Grazie per il tuo supporto! ❤️ Geniotto resta gratis grazie a questi sponsor.
+                        <p className="text-[10px] font-bold text-slate-500 tracking-wide">
+                            Pubblicità — I ricavi pubblicitari contribuiscono a sostenere il progetto gratuito.
                         </p>
                     </div>
                 </div>

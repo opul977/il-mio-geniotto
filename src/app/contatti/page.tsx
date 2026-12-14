@@ -92,36 +92,15 @@ export default function ContattiPage() {
                     <div className="bg-blue-50/70 p-8 rounded-3xl border border-blue-100 shadow-sm">
                         <h2 className="text-2xl font-black text-slate-800 mb-4 flex items-center gap-3">
                             <span className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm">🏫</span>
-                            Collabora con noi — Per insegnanti e scuole
+                            Insegnanti e scuole
                         </h2>
                         <p className="text-slate-600 font-medium text-sm leading-relaxed mb-4">
-                            Il Mio Geniotto è a disposizione delle scuole italiane che vogliono integrare
-                            strumenti AI nella didattica in modo sicuro ed etico. Offriamo:
+                            Il Mio Geniotto è accessibile gratuitamente online per studenti, genitori e docenti
+                            che desiderano esplorare strumenti di supporto allo studio passo dopo passo.
                         </p>
-                        <ul className="space-y-2 text-slate-600 font-medium text-sm list-none">
-                            <li className="flex items-start gap-2">
-                                <span className="text-blue-500 mt-0.5">✔</span>
-                                <span><strong>Account scolastici gratuiti</strong> per classi e istituti convenzionati</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-blue-500 mt-0.5">✔</span>
-                                <span><strong>Workshop di formazione</strong> per docenti sull&apos;uso consapevole dell&apos;AI in classe</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-blue-500 mt-0.5">✔</span>
-                                <span><strong>Materiali didattici personalizzati</strong> sviluppati in co-creazione con il corpo docenti</span>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <span className="text-blue-500 mt-0.5">✔</span>
-                                <span><strong>Report di utilizzo</strong> anonimi per monitorare i progressi degli studenti</span>
-                            </li>
-                        </ul>
-                        <p className="mt-6 text-slate-500 text-sm font-medium">
-                            Sei un insegnante o un dirigente scolastico? Scrivici a{" "}
-                            <a href="mailto:scuole@ilmiogeniotto.it" className="text-primary font-bold hover:underline">
-                                scuole@ilmiogeniotto.it
-                            </a>{" "}
-                            per avviare una collaborazione.
+                        <p className="text-slate-500 text-sm font-medium">
+                            Sei un insegnante o un genitore e hai domande o suggerimenti sul progetto? Scrivici
+                            ai recapiti indicati qui sopra.
                         </p>
                     </div>
                 </div>
@@ -145,20 +124,19 @@ export default function ContattiPage() {
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
                             <h4 className="font-black text-slate-800 text-lg mb-2">Mio figlio è al sicuro mentre usa Geniotto?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                Assolutamente sì. Geniotto è programmato con rigidi filtri di sicurezza che bloccano
-                                qualsiasi contenuto inappropriato. Il sistema non genera risposte pronte da copiare e
-                                mantiene sempre un tono pedagogico, incoraggiante e rispettoso, adatto a studenti dai
-                                6 ai 19 anni.
+                                Geniotto utilizza un filtro automatico sulle parole inappropriate nei messaggi e
+                                istruzioni di sistema orientate a mantenere un tono educativo adatto a studenti
+                                dalla scuola primaria alle superiori. Nessun sistema automatico è però infallibile
+                                al 100%: per i più piccoli consigliamo sempre la supervisione di un genitore o tutore.
                             </p>
                         </div>
 
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
                             <h4 className="font-black text-slate-800 text-lg mb-2">Geniotto fa i compiti al posto dello studente?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                No, e questa è la nostra scelta più importante. Geniotto adotta un approccio socratico:
-                                guida lo studente con domande e suggerimenti invece di fornire soluzioni preconfezionate.
-                                L&apos;obiettivo è insegnare il metodo, non completare il compito. Questo lo rende uno
-                                strumento di apprendimento genuino, non un&apos;alternativa alla comprensione.
+                                L&apos;obiettivo di Geniotto è spiegare i passaggi e guidare il ragionamento per aiutare
+                                lo studente a capire il metodo di risoluzione, invece di limitarsi al solo risultato
+                                finale. Ricordiamo sempre di verificare le spiegazioni sui propri libri di testo.
                             </p>
                         </div>
 
@@ -173,12 +151,12 @@ export default function ContattiPage() {
                         </div>
 
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
-                            <h4 className="font-black text-slate-800 text-lg mb-2">I dati di mio figlio sono al sicuro?</h4>
+                            <h4 className="font-black text-slate-800 text-lg mb-2">Come vengono trattati i dati di mio figlio?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                Sì. Il Mio Geniotto è conforme al <strong>GDPR europeo</strong>. Non vendiamo dati a
-                                terze parti, non costruiamo profili pubblicitari sugli studenti e le conversazioni
-                                non vengono associate all&apos;identità reale dell&apos;utente. Per i minori di 14 anni
-                                è richiesto il consenso di un genitore o tutore legale.
+                                Non vendiamo dati a terze parti e sulle pagine editoriali richiediamo a Google AdSense
+                                l&apos;erogazione di annunci non personalizzati. Per l&apos;uso da parte dei minori
+                                raccomandiamo il consenso e la supervisione di un genitore o tutore legale. Tutti i
+                                dettagli sui dati raccolti sono descritti nella nostra Privacy Policy.
                             </p>
                         </div>
 
@@ -204,10 +182,9 @@ export default function ContattiPage() {
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
                             <h4 className="font-black text-slate-800 text-lg mb-2">Come posso segnalare una risposta errata o inappropriata?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                All&apos;interno di ogni conversazione è presente un pulsante di segnalazione 🚩.
-                                Puoi usarlo per segnalare risposte errate, contenuti non appropriati o comportamenti
-                                imprevisti. Il nostro team revisiona ogni segnalazione entro 48 ore lavorative e
-                                utilizza il feedback per migliorare il sistema.
+                                Se riscontri una risposta imprecisa, un contenuto non appropriato o un problema
+                                tecnico, puoi scriverci direttamente via email all&apos;indirizzo indicato nella
+                                sezione Assistenza Tecnica descrivendo il problema.
                             </p>
                         </div>
 

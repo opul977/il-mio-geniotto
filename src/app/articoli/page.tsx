@@ -26,23 +26,23 @@ const articles = [
     color: "bg-blue-100 text-blue-600"
   },
   {
-    title: "La Tecnica del Pomodoro: Come raddoppiare la concentrazione",
-    description: "Smetti di studiare per 4 ore di fila. Scopri la tecnica dei 25 minuti di focus totale per non stancare il cervello e massimizzare la memoria.",
+    title: "La Tecnica del Pomodoro: Come migliorare la concentrazione",
+    description: "Smetti di studiare per 4 ore di fila. Scopri la tecnica dei 25 minuti di focus per non affaticare la mente e consolidare la memoria.",
     slug: "tecnica-pomodoro",
     category: "Metodo di Studio",
     image: "https://images.unsplash.com/photo-1497215848601-52478546f773?w=800&q=80",
     color: "bg-blue-100 text-blue-600"
   },
   {
-    title: "DSA e Intelligenza Artificiale: Una rivoluzione",
-    description: "Come gli strumenti di sintesi vocale e i tutor AI con pazienza infinita stanno abbattendo le barriere per gli studenti con dislessia e discalculia.",
+    title: "DSA e Intelligenza Artificiale: Un supporto inclusivo",
+    description: "Come gli strumenti di sintesi vocale e i tutor AI pazienti possono affiancare gli studenti con dislessia e discalculia nello studio.",
     slug: "dsa-e-intelligenza-artificiale",
     category: "Inclusione",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80",
     color: "bg-purple-100 text-purple-600"
   },
   {
-    title: "Come Scrivere un Tema di Italiano Perfetto",
+    title: "Come Scrivere un Tema di Italiano Ben Strutturato",
     description: "La regola del 40-20-40. Come usare l'Intelligenza Artificiale per creare la scaletta senza farsi scrivere il tema e mantenere il proprio stile.",
     slug: "come-scrivere-tema-italiano",
     category: "Italiano",
@@ -83,7 +83,7 @@ const articles = [
   },
   {
     title: "Gestire l'Ansia da prestazione scolastica",
-    description: "Tecniche psicologiche di grounding. Perché studiare con un'intelligenza artificiale azzera la paura del giudizio e ti aiuta a superare i blocchi.",
+    description: "Tecniche psicologiche di grounding. Perché studiare con un'intelligenza artificiale può ridurre la paura del giudizio e aiutarti a superare i blocchi.",
     slug: "ansia-da-prestazione-scolastica",
     category: "Psicologia e Studio",
     image: "https://images.unsplash.com/photo-1494809610410-160faaed4de0?w=800&q=80",
@@ -115,7 +115,7 @@ const articles = [
   },
   {
     title: "Il Metodo Feynman: Capire tutto spiegandolo",
-    description: "La tecnica definitiva per padroneggiare concetti complessi. Se non sai spiegarlo a un bambino di 6 anni, non lo hai capito davvero.",
+    description: "Una tecnica pratica per padroneggiare concetti complessi: provare a spiegarli con parole semplici mette subito in luce ciò che non hai ancora capito.",
     slug: "metodo-feynman",
     category: "Metodo di Studio",
     image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80",
@@ -166,7 +166,7 @@ const articles = [
     description: "Dalla ricerca delle fonti alla strutturazione dell'indice. Come usare l'intelligenza artificiale per accelerare il lavoro senza barare.",
     slug: "tesi-con-ai-guida-etica",
     category: "Università",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80",
     color: "bg-indigo-100 text-indigo-600"
   }
 ];

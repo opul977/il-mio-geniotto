@@ -14,20 +14,22 @@ export default function PrivacyPage() {
                         <section>
                             <h2 className="text-xl font-black text-slate-800 mb-3">1. Informazioni Generali</h2>
                             <p>
-                                Benvenuto su Geniotto (ilmiogeniotto.it). La privacy dei nostri utenti è estremamente importante per noi.
-                                Questa Privacy Policy descrive come raccogliamo, utilizziamo e proteggiamo le tue informazioni quando utilizzi il nostro servizio.
+                                Benvenuto su Il Mio Geniotto (ilmiogeniotto.it), progetto gestito da <strong>wolf.G AI</strong>.
+                                Questa Privacy Policy descrive quali dati vengono trattati dal sito e dall&apos;applicazione in base al loro effettivo funzionamento.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-black text-slate-800 mb-3">2. Raccolta dei Dati</h2>
+                            <h2 className="text-xl font-black text-slate-800 mb-3">2. Dati raccolti e servizi utilizzati nel codice</h2>
                             <p>
-                                Raccogliamo dati minimi necessari per il funzionamento del servizio:
+                                In base alle funzionalità attive nella piattaforma, vengono trattate le seguenti informazioni:
                             </p>
                             <ul className="list-disc pl-6 mt-2 space-y-2">
-                                <li>Informazioni di autenticazione (tramite Google OAuth o registrazione diretta con nome, email e password cifrata su database Supabase).</li>
-                                <li>Messaggi e immagini inviati in chat, elaborati tramite API Google Gemini per generare le risposte; la cronologia delle conversazioni è salvata sul database Supabase (associata all&apos;account utente o all&apos;indirizzo IP per gli ospiti) e nella memoria locale del browser (<code>localStorage</code>).</li>
-                                <li>Dati tecnici (indirizzo IP per la gestione del limite giornaliero dei gettoni per gli utenti ospiti e per la sicurezza del servizio).</li>
+                                <li><strong>Autenticazione e profilo:</strong> accesso tramite Google OAuth (sessione JWT) oppure registrazione diretta con nome, indirizzo email, password protetta tramite hash <code>bcrypt</code> e token di verifica email salvati sul database Supabase (tabella <code>profiles</code>), con invio dell&apos;email di verifica tramite servizio SMTP (Nodemailer).</li>
+                                <li><strong>Chat, immagini e livello scolastico:</strong> i messaggi di testo, il livello scolastico selezionato (<code>primary</code>, <code>middle</code>, <code>highschool</code>), le eventuali immagini caricate e gli ultimi messaggi della conversazione vengono inviati alle API <strong>Google Gemini</strong> per generare le risposte. La cronologia (inclusi i dati delle immagini) è salvata sul database Supabase (<code>chat_messages</code>, associata all&apos;account o all&apos;indirizzo IP per gli ospiti) e nella memoria locale del browser (<code>localStorage</code>). Nota: la funzione &quot;Elimina chat&quot; / &quot;Svuota&quot; nella chat web rimuove i dati solo dal browser (<code>localStorage</code>) e non dal database server.</li>
+                                <li><strong>Dettatura vocale:</strong> se attivata dall&apos;utente nella chat, la trascrizione vocale utilizza le API di riconoscimento vocale del browser (Web Speech API) previa autorizzazione del microfono sul dispositivo.</li>
+                                <li><strong>Gestione gettoni giornalieri e IP ospiti:</strong> per gli utenti registrati e per gli ospiti vengono registrati i gettoni residui e la data di ultimo utilizzo (<code>user_usage</code> e <code>guest_usage</code> su Supabase; per gli ospiti viene utilizzato l&apos;indirizzo IP rilevato dalla richiesta).</li>
+                                <li><strong>Recensioni pubblicate:</strong> il modulo recensioni in home raccoglie il nome inserito dall&apos;utente, la valutazione in stelle e il testo del commento salvandoli su Supabase (<code>reviews</code>) per la visualizzazione pubblica.</li>
                             </ul>
                         </section>
 
@@ -69,8 +71,8 @@ export default function PrivacyPage() {
                         <section>
                             <h2 className="text-xl font-black text-slate-800 mb-3">5. Sicurezza</h2>
                             <p>
-                                Adottiamo misure di sicurezza adeguate per proteggere i tuoi dati da accessi non autorizzati o alterazioni.
-                                Tuttavia, nessun metodo di trasmissione su Internet è sicuro al 100%.
+                                Nessun metodo di trasmissione o archiviazione su Internet può garantire una sicurezza assoluta al 100%.
+                                Invitiamo gli utenti a non inserire nelle conversazioni dati sensibili o informazioni personali non necessarie.
                             </p>
                         </section>
 
@@ -84,27 +86,20 @@ export default function PrivacyPage() {
 
                             <h3 className="font-bold text-slate-800 mt-4 mb-2">Come richiedere l&apos;eliminazione:</h3>
                             <ul className="bg-white/60 border-l-4 border-red-400 p-4 rounded-r-xl mb-4 space-y-2">
-                                <li><strong>Metodo 1 — Tramite app:</strong> Apri Geniotto AI → Menu → Impostazioni → &quot;Elimina Account&quot; → Conferma la cancellazione.</li>
-                                <li><strong>Metodo 2 — Via email:</strong> Invia una richiesta di cancellazione a:<br/>
+                                <li><strong>Via email:</strong> Invia una richiesta di cancellazione a:<br/>
                                     <span className="bg-primary/10 text-primary px-2 py-1 rounded font-bold inline-block mt-1 mb-1">giupy.wolf77@gmail.com</span><br/>
-                                    con oggetto <em>&quot;Richiesta eliminazione account Geniotto&quot;</em> e il tuo indirizzo email di registrazione.
+                                    con oggetto <em>&quot;Richiesta eliminazione account Geniotto&quot;</em> indicando l&apos;indirizzo email di registrazione.
                                 </li>
                             </ul>
 
-                            <h3 className="font-bold text-slate-800 mt-4 mb-2">Cosa viene eliminato:</h3>
+                            <h3 className="font-bold text-slate-800 mt-4 mb-2">Dati oggetto di eliminazione su richiesta:</h3>
                             <ul className="mb-4 space-y-1">
-                                <li>✅ Account utente e credenziali di accesso</li>
-                                <li>✅ Tutta la cronologia delle conversazioni</li>
-                                <li>✅ Immagini caricate per l&apos;analisi</li>
-                                <li>✅ Preferenze e impostazioni personali</li>
+                                <li>• Account utente e credenziali salvate su Supabase (<code>profiles</code>, <code>user_usage</code>)</li>
+                                <li>• Cronologia conversazioni e immagini associate all&apos;account (<code>chat_messages</code>)</li>
                             </ul>
 
-                            <h3 className="font-bold text-slate-800 mt-4 mb-2">Tempi di elaborazione:</h3>
-                            <p className="mb-2">
-                                La richiesta sarà elaborata entro <strong>30 giorni</strong> dalla ricezione. Riceverai una conferma via email al completamento della cancellazione.
-                            </p>
                             <p className="text-sm italic text-slate-500">
-                                Nota: alcune informazioni potrebbero essere conservate per obblighi legali o fiscali per il periodo minimo richiesto dalla legge.
+                                Nota: i dati salvati localmente nel browser dell&apos;utente (<code>localStorage</code>) possono essere rimossi direttamente dalle impostazioni del browser o tramite i controlli della chat.
                             </p>
                         </section>
 
