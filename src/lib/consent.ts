@@ -4,6 +4,7 @@ export const OPEN_CONSENT_PREFERENCES_EVENT = "geniotto-open-cookie-preferences"
 
 export interface ConsentPreferences {
     necessary: true;
+    // Legacy field kept for type compatibility; always false since no ads are served.
     advertising: boolean;
     updatedAt: string;
 }
@@ -14,10 +15,9 @@ export function getStoredConsent(): ConsentPreferences | null {
         const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw) as Partial<ConsentPreferences>;
-        if (typeof parsed.advertising !== "boolean") return null;
         return {
             necessary: true,
-            advertising: parsed.advertising,
+            advertising: false,
             updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : new Date().toISOString(),
         };
     } catch {
@@ -25,10 +25,10 @@ export function getStoredConsent(): ConsentPreferences | null {
     }
 }
 
-export function saveStoredConsent(advertising: boolean): ConsentPreferences {
+export function saveStoredConsent(_accepted = false): ConsentPreferences {
     const prefs: ConsentPreferences = {
         necessary: true,
-        advertising,
+        advertising: false,
         updatedAt: new Date().toISOString(),
     };
     if (typeof window !== "undefined") {
@@ -44,28 +44,6 @@ export function openCookiePreferences(): void {
     }
 }
 
-/**
- * Restituisce true solo per le pagine con contenuti editoriali/informativi
- * adatte a mostrare annunci AdSense. Esclude chat privata, login, registrazione,
- * pagine admin, informative legali e pagine di errore.
- */
-export function isEditorialAdRoute(pathname: string | null): boolean {
-    if (!pathname) return false;
-    const normalized = pathname.length > 1 && pathname.endsWith("/")
-        ? pathname.slice(0, -1)
-        : pathname;
-    if (
-        normalized === "/" ||
-        normalized === "/come-funziona" ||
-        normalized === "/chi-siamo" ||
-        normalized === "/contatti" ||
-        normalized === "/articoli"
-    ) {
-        return true;
-    }
-    return (
-        normalized.startsWith("/articoli/") ||
-        normalized.startsWith("/guide/") ||
-        normalized.startsWith("/materie/")
-    );
+export function isEditorialAdRoute(_pathname: string | null): boolean {
+    return false;
 }

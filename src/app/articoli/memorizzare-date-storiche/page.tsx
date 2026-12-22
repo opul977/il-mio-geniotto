@@ -47,7 +47,7 @@ export default function ArticlePage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">Le due tecniche dei maestri della memoria</h2>
                             <p>
-                                Ecco i due metodi scientifici più celebrati fin dai tempi di Cicerone per fissare la cronologia storica:
+                                Ecco due tecniche mnemoniche storiche e ampiamente studiate fin dai tempi di Cicerone per fissare la cronologia:
                             </p>
                             <ul className="list-disc pl-6 space-y-3">
                                 <li><strong>La Conversione Fonetica di Leibniz:</strong> A ogni cifra da 0 a 9 viene associato un suono consonantico preciso (es. 1 = T/D, 7 = C/G dura, 8 = F/V, 9 = P/B). Il numero 1789 può diventare una parola concreta come 'T-O-C-A-F-O' o 'T-A-C-C-O-F-O-N-O'. Un'immagine insolita associata alla ghigliottina fissa la data per sempre.</li>

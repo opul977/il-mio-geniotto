@@ -53,10 +53,10 @@ export default function ArticlePage() {
                                 Per riprendere il controllo del proprio focus mentale durante il pomeriggio di studio, applica queste quattro regole pratiche:
                             </p>
                             <ul className="list-disc pl-6 space-y-3">
-                                <li><strong>La separazione fisica del dispositivo:</strong> Numerosi esperimenti condotti dall'Università di Austin hanno dimostrato che la sola presenza dello smartphone sulla scrivania — anche se spento o a faccia in giù — riduce la capacità cognitiva disponibile. Durante lo studio profondo, il telefono deve stare in un'altra stanza.</li>
+                                <li><strong>La separazione fisica del dispositivo:</strong> Uno studio condotto all&apos;Università del Texas ad Austin (Ward et al., 2017) ha osservato che la sola presenza dello smartphone sulla scrivania — anche se spento o a faccia in giù — può ridurre la capacità cognitiva disponibile. Durante lo studio profondo, il telefono deve stare in un&apos;altra stanza.</li>
                                 <li><strong>Sessioni a blocchi con pause deliberate:</strong> Usa la tecnica del pomodoro: 25 o 40 minuti di assoluta disconnessione, seguiti da 5-10 minuti di pausa in cui è consentito controllare i messaggi senza sensi di colpa.</li>
                                 <li><strong>Schermo in scala di grigi:</strong> Impostare il display in bianco e nero nelle ore pomeridiane elimina l'attrattiva cromatica delle icone e delle app sociali, riducendo drasticamente l'impulso a toccare lo schermo.</li>
-                                <li><strong>No schermi nell'ultima ora prima di dormire:</strong> La luce blu inibisce la produzione naturale di melatonina, compromettendo il sonno REM indispensabile per consolidare i ricordi della giornata.</li>
+                                <li><strong>No schermi nell&apos;ultima ora prima di dormire:</strong> L&apos;esposizione serale alla luce blu può ostacolare la produzione naturale di melatonina e peggiorare la qualità del sonno, fondamentale per consolidare i ricordi della giornata.</li>
                             </ul>
                         </section>
 

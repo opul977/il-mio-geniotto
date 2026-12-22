@@ -132,7 +132,7 @@ export default function Navbar() {
                     <div className="flex items-center gap-2 xl:gap-3 flex-shrink-0">
                         <ExpandingAction 
                             as="a"
-                            href="https://www.paypal.com/donate/?business=opul77@yahoo.it&no_recurring=0&item_name=Offrimi+un+caffè+per+Geniotto+☕&currency_code=EUR"
+                            href="https://www.paypal.com/donate/?business=opul77@yahoo.it&no_recurring=0&item_name=Offrimi+un+caff%C3%A8+per+Geniotto&currency_code=EUR"
                             target="_blank"
                             rel="noopener noreferrer"
                             icon="☕"
@@ -213,7 +213,7 @@ export default function Navbar() {
                         </Link>
 
                         <a 
-                            href="https://www.paypal.com/donate/?business=opul77@yahoo.it&no_recurring=0&item_name=Offrimi+un+caffè+per+Geniotto+☕&currency_code=EUR"
+                            href="https://www.paypal.com/donate/?business=opul77@yahoo.it&no_recurring=0&item_name=Offrimi+un+caff%C3%A8+per+Geniotto&currency_code=EUR"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-4 p-4 rounded-2xl bg-amber-50 border border-amber-100" 

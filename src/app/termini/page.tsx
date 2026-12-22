@@ -14,14 +14,14 @@ export default function TerminiPage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight leading-tight mb-4">
                             Termini e Condizioni
                         </h1>
-                        <p className="text-slate-500 font-medium">Ultimo aggiornamento: 11 Dicembre 2026</p>
+                        <p className="text-slate-500 font-medium">Ultimo aggiornamento: 22 Dicembre 2026</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">1. Accettazione dei Termini</h2>
                             <p>
-                                Accedendo e utilizzando il sito web <strong>Il Mio Geniotto</strong> (<code>ilmiogeniotto.it</code>), gestito da <strong>wolf.G AI</strong>, si accettano i presenti Termini e Condizioni di utilizzo. Qualora non si sia d&apos;accordo con tali termini, si prega di non utilizzare i nostri servizi.
+                                Accedendo e utilizzando il sito web <strong>Il Mio Geniotto</strong> (<code>ilmiogeniotto.it</code>), progetto con finalità educativa senza scopo di lucro gestito dal Titolare <strong>Giuseppe Lupo</strong> con il marchio <strong>wolf.G AI</strong> (Luogo di gestione — Palermo, Italia), si accettano i presenti Termini e Condizioni di utilizzo. Qualora non si sia d&apos;accordo con tali termini, si prega di non utilizzare i nostri servizi.
                             </p>
                         </section>
 
@@ -40,12 +40,12 @@ export default function TerminiPage() {
                         </section>
 
                         <section>
-                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Gettoni Giornalieri, Pubblicità, Affiliazioni e Donazioni</h2>
+                            <h2 className="text-2xl font-black text-slate-800 mb-4">4. Gettoni Giornalieri e Donazioni Volontarie</h2>
                             <p className="mb-3">
-                                La piattaforma è attualmente accessibile gratuitamente e offre un limite giornaliero di gettoni per le interazioni con il tutor AI (10 gettoni giornalieri gratuiti per gli utenti ospiti e per gli account registrati). Non sono attualmente attivi piani a pagamento o acquisti di pacchetti aggiuntivi.
+                                La piattaforma è accessibile gratuitamente per finalità educative senza scopo di lucro e offre un limite giornaliero di gettoni per le interazioni con il tutor AI (10 gettoni giornalieri gratuiti per gli utenti ospiti e per gli account registrati). Non sono attivi piani a pagamento né acquisti di pacchetti aggiuntivi.
                             </p>
                             <p>
-                                Per sostenere i costi del servizio gratuito, il sito può includere annunci pubblicitari (Google AdSense, caricati sulle pagine editoriali previo consenso), link di affiliazione commerciale verso Amazon (che possono generare una commissione per wolf.G AI senza costi aggiuntivi per l&apos;utente) e un link esterno facoltativo per donazioni volontarie tramite PayPal.
+                                Chi desidera sostenere i costi di gestione del progetto può effettuare una donazione volontaria tramite il pulsante esterno <strong>&quot;☕ Offrimi un caffè&quot; (PayPal)</strong>. La donazione è totalmente facoltativa e non offre vantaggi, gettoni o funzionalità aggiuntive sulla piattaforma: il servizio resta accessibile gratuitamente alle stesse condizioni anche senza donare.
                             </p>
                         </section>
 

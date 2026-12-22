@@ -68,7 +68,6 @@ export const metadata: Metadata = {
 
 import { Providers } from "@/components/Providers";
 import CookieConsent from "@/components/CookieConsent";
-import AdLayoutShell from "@/components/AdLayoutShell";
 import MagicParticles from "@/components/MagicParticles";
 
 export default function RootLayout({
@@ -78,15 +77,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it">
-      <head>
-        <meta name="google-adsense-account" content="ca-pub-1319471899981485" />
-      </head>
       <body
         className={`${outfit.variable} ${quicksand.variable} font-sans antialiased bg-white`}
       >
         <Providers>
           <MagicParticles />
-          <AdLayoutShell>{children}</AdLayoutShell>
+          {children}
           <CookieConsent />
         </Providers>
       </body>

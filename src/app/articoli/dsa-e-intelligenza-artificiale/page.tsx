@@ -37,7 +37,7 @@ export default function ArticlePage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">Cosa sono i DSA e perché il sistema tradizionale spesso non basta</h2>
                             <p>
-                                I Disturbi Specifici dell&apos;Apprendimento — comunemente abbreviati in DSA — comprendono un insieme di condizioni neurologiche che influenzano la capacità di leggere (dislessia), scrivere correttamente (disortografia e disgrafia) e fare calcoli matematici (discalculia). Secondo i dati del Ministero dell&apos;Istruzione italiano, circa il 5-6% degli studenti italiani presenta una diagnosi di DSA certificata, ma si stima che molti altri casi rimangano non diagnosticati, soprattutto nelle aree meno servite.
+                                I Disturbi Specifici dell&apos;Apprendimento — comunemente abbreviati in DSA — comprendono un insieme di condizioni neurologiche che influenzano la capacità di leggere (dislessia), scrivere correttamente (disortografia e disgrafia) e fare calcoli matematici (discalculia). Secondo i rapporti statistici periodici del Ministero dell&apos;Istruzione italiano, una quota significativa degli studenti italiani (nell&apos;ordine di alcuni punti percentuali, con un trend in crescita nel tempo) presenta una diagnosi di DSA certificata, e si ritiene che diversi altri casi possano rimanere non diagnosticati, soprattutto nelle aree meno servite.
                             </p>
                             <p>
                                 È fondamentale chiarire fin dall&apos;inizio cosa i DSA NON sono: non sono una forma di pigrizia, non sono un deficit di intelligenza e non dipendono da problemi famigliari o educativi. Al contrario, molte persone con dislessia sviluppano spiccati punti di forza nel pensiero visivo-spaziale, creativo e divergente. Albert Einstein, Leonardo da Vinci, Steve Jobs e Richard Branson sono tra le figure storiche e contemporanee per cui viene documentato o ipotizzato un profilo neurodivergente.
@@ -50,7 +50,7 @@ export default function ArticlePage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">Come l&apos;AI trasforma concretamente il supporto allo studio</h2>
                             <p>
-                                L&apos;intelligenza artificiale offre una serie di vantaggi concreti e misurabili per gli studenti con DSA, diversi e complementari rispetto agli strumenti compensativi tradizionali già previsti dalla Legge 170/2010.
+                                L&apos;intelligenza artificiale offre una serie di vantaggi concreti per gli studenti con DSA, diversi e complementari rispetto agli strumenti compensativi tradizionali già previsti dalla Legge 170/2010.
                             </p>
                             <ul className="list-disc pl-6 space-y-3">
                                 <li><strong>Riformulazione adattiva dei testi:</strong> Un assistente AI può prendere un paragrafo complesso di storia o scienze e riscriverlo in frasi più brevi, con lessico semplificato, senza perdere il contenuto informativo essenziale. Questo riduce drasticamente il carico cognitivo nella decodifica del testo, lasciando più energia mentale per la comprensione e la memorizzazione.</li>

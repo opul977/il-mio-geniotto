@@ -40,7 +40,7 @@ export default function ArticlePage() {
                                 Quando rileggiamo un capitolo di storia o biologia per la terza volta, il testo ci appare familiare. Il nostro cervello riconosce le parole e interpreta questa facilità di riconoscimento come una prova di memorizzazione solida: è la cosiddetta <em>illusione di competenza</em>. In realtà, riconoscere un concetto già pronto davanti agli occhi è un processo cognitivo radicalmente diverso rispetto a richiamarlo dalla memoria senza aiuti.
                             </p>
                             <p>
-                                Lo studio passivo comprende attività come: rileggere gli appunti senza fare pause di verifica, ascoltare lezioni registrate senza prendere appunti strutturati, evidenziare interi blocchi di testo e guardare tutorial video senza applicare immediatamente quanto appreso. Queste attività richiedono un basso sforzo cognitivo e creano l'impressione rassicurante di lavorare sodo, ma lasciano tracce mnemoniche effimere, che svaniscono nel giro di 48 ore.
+                                Lo studio passivo comprende attività come: rileggere gli appunti senza fare pause di verifica, ascoltare lezioni registrate senza prendere appunti strutturati, evidenziare interi blocchi di testo e guardare tutorial video senza applicare immediatamente quanto appreso. Queste attività richiedono un basso sforzo cognitivo e creano l&apos;impressione rassicurante di lavorare sodo, ma lasciano tracce mnemoniche effimere, che tendono a svanire rapidamente.
                             </p>
                         </section>
 
@@ -62,7 +62,7 @@ export default function ArticlePage() {
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">Come trasformare la tua sessione di studio da passiva ad attiva</h2>
                             <p>
-                                Adottare l'apprendimento attivo non significa raddoppiare le ore di studio: al contrario, consente spesso di dimezzare i tempi complessivi garantendo voti più stabili e una comprensione profonda.
+                                Adottare l&apos;apprendimento attivo non significa raddoppiare le ore di studio: al contrario, consente spesso di ottimizzare i tempi complessivi, favorendo voti più stabili e una comprensione più profonda e duratura.
                             </p>
                             <p>
                                 Per iniziare subito, applica la regola del 30-70: dedica il 30% del tempo alla prima lettura esplorativa e il 70% a compiti pratici: testare te stesso con domande aperte, risolvere problemi senza sbirciare la soluzione guidata, spiegare l'argomento a un compagno o utilizzare simulatori di quiz e tutor digitali per ricevere feedback immediato sui tuoi punti ciechi.

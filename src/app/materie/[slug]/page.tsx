@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import BookRecommendations from "@/components/BookRecommendations";
 
 // ... subjectsData remains same ...
 
@@ -234,7 +233,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                 </div>
             </div>
             
-            {/* Sezione Long Text per SEO e AdSense */}
+            {/* Sezione Long Text per SEO */}
             <div className="max-w-4xl mx-auto px-6 pb-24">
                 <div className="bg-white/80 p-8 md:p-12 rounded-[2rem] shadow-xl border border-white/50 prose prose-slate max-w-none">
                     <h2 className="text-2xl font-black text-slate-800 mb-6">L&apos;approccio pedagogico di Geniotto</h2>
@@ -244,8 +243,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                         </p>
                     ))}
                 </div>
-
-                <BookRecommendations subject={resolvedParams.slug} />
             </div>
         </main>
     );

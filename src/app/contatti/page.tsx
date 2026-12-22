@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 export const metadata: Metadata = {
     title: "Contatti | Il Mio Geniotto — Assistenza, FAQ e Collaborazioni",
     description:
-        "Contatta il team di Il Mio Geniotto per assistenza tecnica, collaborazioni scolastiche o informazioni commerciali. Rispondiamo entro 24-48 ore lavorative.",
+        "Contatta Il Mio Geniotto (wolf.G AI) per assistenza tecnica, collaborazioni scolastiche o informazioni sul progetto educativo gratuito. Rispondiamo entro 24-48 ore lavorative.",
     keywords: [
         "contatti il mio geniotto",
         "assistenza tutor AI studenti",
@@ -64,10 +64,10 @@ export default function ContattiPage() {
                         </div>
 
                         <div>
-                            <h3 className="text-xl font-black text-slate-800 mb-2">Informazioni Commerciali</h3>
+                            <h3 className="text-xl font-black text-slate-800 mb-2">Collaborazioni e Informazioni</h3>
                             <p className="text-slate-500 font-medium text-sm">
-                                Per partnership editoriali, proposte di collaborazione istituzionale, adozioni
-                                scolastiche o richieste media:
+                                Per proposte di collaborazione scolastica, iniziative educative o informazioni
+                                generali sul progetto:
                             </p>
                             <a href="mailto:info@ilmiogeniotto.it" className="text-primary font-bold hover:underline mt-2 inline-block">
                                 info@ilmiogeniotto.it
@@ -75,15 +75,19 @@ export default function ContattiPage() {
                         </div>
 
                         <div>
-                            <h3 className="text-xl font-black text-slate-800 mb-2">Dati Aziendali</h3>
-                            <p className="text-slate-600 font-medium mb-1">
-                                <strong>wolf.G AI</strong>
+                            <h3 className="text-xl font-black text-slate-800 mb-2">Gestione del Progetto e Titolarità</h3>
+                            <p className="text-slate-600 font-medium text-sm mb-1">
+                                <strong>Titolare del progetto e del trattamento dati:</strong> Giuseppe Lupo
                             </p>
-                            <p className="text-slate-500 font-medium text-sm mb-0.5">
-                                Sede legale: Milano, Italia
+                            <p className="text-slate-600 font-medium text-sm mb-1">
+                                <strong>Marchio:</strong> wolf.G AI
+                            </p>
+                            <p className="text-slate-600 font-medium text-sm mb-2">
+                                <strong>Luogo di gestione</strong> — Palermo, Italia
                             </p>
                             <p className="text-slate-500 font-medium text-sm">
-                                Operante nell&apos;innovazione pedagogica digitale su tutto il territorio nazionale.
+                                Progetto educativo gratuito senza scopo di lucro dedicato al supporto allo studio
+                                per studenti in Italia.
                             </p>
                         </div>
                     </div>
@@ -151,12 +155,25 @@ export default function ContattiPage() {
                         </div>
 
                         <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
+                            <h4 className="font-black text-slate-800 text-lg mb-2">Le donazioni danno gettoni o vantaggi aggiuntivi?</h4>
+                            <p className="text-slate-600 font-medium text-sm leading-relaxed">
+                                No. Il Mio Geniotto è un progetto educativo gratuito senza scopo di lucro. Chi lo
+                                desidera può sostenere volontariamente il progetto tramite il pulsante facoltativo{" "}
+                                <strong>&ldquo;☕ Offrimi un caffè&rdquo; (PayPal)</strong>: il contributo è
+                                puramente libero e non attribuisce gettoni aggiuntivi, funzioni extra o vantaggi
+                                di alcun tipo.
+                            </p>
+                        </div>
+
+                        <div className="bg-white/80 p-6 rounded-2xl border border-white/50 shadow-sm">
                             <h4 className="font-black text-slate-800 text-lg mb-2">Come vengono trattati i dati di mio figlio?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
-                                Non vendiamo dati a terze parti e sulle pagine editoriali richiediamo a Google AdSense
-                                l&apos;erogazione di annunci non personalizzati. Per l&apos;uso da parte dei minori
-                                raccomandiamo il consenso e la supervisione di un genitore o tutore legale. Tutti i
-                                dettagli sui dati raccolti sono descritti nella nostra Privacy Policy.
+                                Non vendiamo dati a terze parti e non ospitiamo pubblicità né annunci profilati.
+                                Il titolare del trattamento è <strong>Giuseppe Lupo (wolf.G AI)</strong> e i dati
+                                sono trattati esclusivamente per erogare il servizio educativo gratuito. Per
+                                l&apos;uso da parte dei minori raccomandiamo il consenso e la supervisione di un
+                                genitore o tutore legale. Tutti i dettagli sono descritti nella nostra Privacy
+                                Policy.
                             </p>
                         </div>
 

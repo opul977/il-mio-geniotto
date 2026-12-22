@@ -194,10 +194,16 @@ export default function ReviewsSection() {
                                     />
                                 </div>
 
+                                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-xs text-slate-600 font-medium leading-relaxed">
+                                    <p>
+                                        <strong>Informativa sulla pubblicazione:</strong> inviando il modulo, il nome inserito, la valutazione e il commento saranno salvati nel database e pubblicati pubblicamente sulla home page di Il Mio Geniotto. Per tutelare la tua privacy (in particolare quella dei minori), ti invitiamo a non inserire dati personali sensibili, recapiti o cognomi completi, utilizzando ad esempio solo il nome di battesimo o uno pseudonimo.
+                                    </p>
+                                </div>
+
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="bg-primary hover:bg-blue-600 disabled:opacity-50 text-white py-5 rounded-[1.5rem] font-black shadow-xl shadow-blue-100 hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest text-sm mt-4 flex items-center justify-center gap-3"
+                                    className="bg-primary hover:bg-blue-600 disabled:opacity-50 text-white py-5 rounded-[1.5rem] font-black shadow-xl shadow-blue-100 hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest text-sm mt-2 flex items-center justify-center gap-3"
                                 >
                                     {isSubmitting ? "Invio in corso..." : "Invia Recensione 🚀"}
                                 </button>

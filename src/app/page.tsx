@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import FloatingSubjects from "@/components/FloatingSubjects";
 import ReviewsSection from "@/components/ReviewsSection";
-import RecommendedProducts from "@/components/RecommendedProducts";
 import FaqSection from "@/components/FaqSection";
 import Link from "next/link";
 
@@ -14,7 +13,32 @@ export default function Home() {
       <Navbar />
       <Hero />
       <FloatingSubjects />
-      <RecommendedProducts />
+      {/* Sezione Donazioni Volontarie */}
+      <section className="py-20 bg-white/40 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-6 relative z-10">
+          <div className="bg-white/80 backdrop-blur-md rounded-[3rem] p-8 md:p-14 shadow-2xl border border-white flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div className="space-y-4 max-w-xl">
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">
+                ☕ Offrimi un caffè
+              </h2>
+              <p className="text-slate-600 font-medium leading-relaxed text-base sm:text-lg">
+                Il Mio Geniotto è un progetto educativo gratuito gestito da Giuseppe Lupo con il marchio wolf.G AI. Se desideri sostenerne i costi di gestione, puoi lasciare una donazione volontaria tramite PayPal. Il servizio resta accessibile gratuitamente anche senza donare.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <a
+                href="https://www.paypal.com/donate/?business=opul77@yahoo.it&no_recurring=0&item_name=Offrimi+un+caff%C3%A8+per+Geniotto&currency_code=EUR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-amber-100 hover:bg-amber-200 text-amber-800 font-black px-8 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all text-base"
+              >
+                <span className="text-2xl">☕</span>
+                <span>Dona con PayPal</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
       <ReviewsSection />
       <section className="py-24 bg-white/50 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -94,7 +118,7 @@ export default function Home() {
             <span>Geniotto — Semplifica lo studio con l&apos;IA</span>
             <span className="w-8 h-px bg-slate-300"></span>
           </div>
-          <p>© 2026 <span className="text-slate-600">wolf.G AI</span> · Il Mio Geniotto</p>
+          <p>© 2026 <span className="text-slate-600">wolf.G AI</span> · Giuseppe Lupo · Luogo di gestione — Palermo, Italia</p>
           <div className="flex flex-wrap justify-center gap-4 text-[9px] font-black text-slate-400">
             <a href="/privacy" className="hover:text-primary transition-colors">PRIVACY POLICY</a>
             <span className="opacity-30">•</span>
