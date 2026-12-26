@@ -6,6 +6,15 @@ import { supabase } from "@/lib/supabase";
 import { containsBadWords } from "@/lib/badwords";
 import crypto from "crypto";
 
+function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
+    return Promise.race([
+        Promise.resolve(promise),
+        new Promise<T>((_, reject) =>
+            setTimeout(() => reject(new Error(`Timeout after ${ms}ms`)), ms)
+        )
+    ]);
+}
+
 function getItalianDateString(date: Date): string {
     return date.toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' });
 }
@@ -72,11 +81,14 @@ export async function POST(req: NextRequest) {
             if (isAdmin) {
                 currentTokens = 9999;
             } else if (userId) {
-                const { data: usage, error: usageError } = await supabase
-                    .from('user_usage')
-                    .select('tokens_remaining, last_used_at')
-                    .eq('user_id', userId)
-                    .single();
+                const { data: usage, error: usageError } = await withTimeout(
+                    supabase
+                        .from('user_usage')
+                        .select('tokens_remaining, last_used_at')
+                        .eq('user_id', userId)
+                        .single(),
+                    2500
+                );
 
                 currentTokens = usage?.tokens_remaining ?? 10;
                 if (!usageError && usage) {
@@ -85,25 +97,34 @@ export async function POST(req: NextRequest) {
                     
                     if (lastUsedDate !== nowDate) {
                         currentTokens = Math.max(10, usage.tokens_remaining);
-                        await supabase
-                            .from('user_usage')
-                            .update({ tokens_remaining: currentTokens, last_used_at: now.toISOString() })
-                            .eq('user_id', userId);
+                        void withTimeout(
+                            supabase
+                                .from('user_usage')
+                                .update({ tokens_remaining: currentTokens, last_used_at: now.toISOString() })
+                                .eq('user_id', userId),
+                            2500
+                        ).catch(() => {});
                     }
                 } else if (usageError?.code === 'PGRST116') {
-                    await supabase
-                        .from('user_usage')
-                        .insert([{ user_id: userId, tokens_remaining: 10, last_used_at: now.toISOString() }]);
+                    void withTimeout(
+                        supabase
+                            .from('user_usage')
+                            .insert([{ user_id: userId, tokens_remaining: 10, last_used_at: now.toISOString() }]),
+                        2500
+                    ).catch(() => {});
                     currentTokens = 10;
                 }
             } else {
                 const forwarded = req.headers.get("x-forwarded-for");
                 guestIp = forwarded ? forwarded.split(',')[0].trim() : "127.0.0.1";
-                const { data: usage, error: usageError } = await supabase
-                    .from('guest_usage')
-                    .select('tokens_remaining, last_used_at')
-                    .eq('ip_address', guestIp)
-                    .single();
+                const { data: usage, error: usageError } = await withTimeout(
+                    supabase
+                        .from('guest_usage')
+                        .select('tokens_remaining, last_used_at')
+                        .eq('ip_address', guestIp)
+                        .single(),
+                    2500
+                );
 
                 currentTokens = usage?.tokens_remaining ?? 10;
                 if (!usageError && usage) {
@@ -112,15 +133,21 @@ export async function POST(req: NextRequest) {
                     
                     if (lastUsedDate !== nowDate) {
                         currentTokens = Math.max(10, usage.tokens_remaining);
-                        await supabase
-                            .from('guest_usage')
-                            .update({ tokens_remaining: currentTokens, last_used_at: now.toISOString() })
-                            .eq('ip_address', guestIp);
+                        void withTimeout(
+                            supabase
+                                .from('guest_usage')
+                                .update({ tokens_remaining: currentTokens, last_used_at: now.toISOString() })
+                                .eq('ip_address', guestIp),
+                            2500
+                        ).catch(() => {});
                     }
                 } else if (usageError?.code === 'PGRST116') {
-                    await supabase
-                        .from('guest_usage')
-                        .insert([{ ip_address: guestIp, tokens_remaining: 10, last_used_at: now.toISOString() }]);
+                    void withTimeout(
+                        supabase
+                            .from('guest_usage')
+                            .insert([{ ip_address: guestIp, tokens_remaining: 10, last_used_at: now.toISOString() }]),
+                        2500
+                    ).catch(() => {});
                     currentTokens = 10;
                 }
             }
@@ -140,17 +167,23 @@ export async function POST(req: NextRequest) {
                     }, { status: 403 });
                 }
 
-                // Sottrai il token IMMEDIATAMENTE sul DB
+                // Sottrai il token sul DB senza bloccare l'avvio dello streaming
                 if (userId) {
-                    await supabase
-                        .from('user_usage')
-                        .update({ tokens_remaining: currentTokens - 1, last_used_at: now.toISOString() })
-                        .eq('user_id', userId);
+                    void withTimeout(
+                        supabase
+                            .from('user_usage')
+                            .update({ tokens_remaining: currentTokens - 1, last_used_at: now.toISOString() })
+                            .eq('user_id', userId),
+                        2500
+                    ).catch(() => {});
                 } else if (guestIp) {
-                    await supabase
-                        .from('guest_usage')
-                        .update({ tokens_remaining: currentTokens - 1, last_used_at: now.toISOString() })
-                        .eq('ip_address', guestIp);
+                    void withTimeout(
+                        supabase
+                            .from('guest_usage')
+                            .update({ tokens_remaining: currentTokens - 1, last_used_at: now.toISOString() })
+                            .eq('ip_address', guestIp),
+                        2500
+                    ).catch(() => {});
                 }
             }
         } catch (dbUsageError) {
@@ -243,41 +276,42 @@ REGOLE FONDAMENTALI:
 
         let result;
         try {
-            result = await getStreamResult("gemini-3.5-flash");
+            result = await getStreamResult("gemini-3.1-flash-lite-preview");
         } catch (err) {
-            console.warn("Switching to fallback model (gemini-3.5-flash-lite):", err);
+            console.warn("Switching to fallback model (gemini-3-flash-preview):", err);
             try {
-                result = await getStreamResult("gemini-3.5-flash-lite");
+                result = await getStreamResult("gemini-3-flash-preview");
             } catch (err2) {
-                console.warn("Switching to second fallback (gemini-3.6-flash):", err2);
-                result = await getStreamResult("gemini-3.6-flash");
+                console.warn("Switching to second fallback (gemini-flash-lite-latest):", err2);
+                result = await getStreamResult("gemini-flash-lite-latest");
             }
         }
 
-        // Salva il messaggio dell'utente PRIMA dello streaming (in try/catch sicuro)
+        // Salva il messaggio dell'utente in background senza bloccare l'inizio dello streaming
         const savedImageUrl = imageList.length > 1 ? JSON.stringify(imageList) : (imageList[0] || null);
-        try {
-            if (session?.user) {
-                const uid = (session.user as { id: string }).id;
-                await supabase.from('chat_messages').insert([{
-                    user_id: uid,
-                    role: 'user',
-                    content: message,
-                    image_url: savedImageUrl,
-                    level: level
-                }]);
-            } else if (guestIp) {
-                await supabase.from('chat_messages').insert([{
-                    guest_ip: guestIp,
-                    role: 'user',
-                    content: message,
-                    image_url: savedImageUrl,
-                    level: level
-                }]);
+        const saveUserMessagePromise = (async () => {
+            try {
+                if (userId) {
+                    await supabase.from('chat_messages').insert([{
+                        user_id: userId,
+                        role: 'user',
+                        content: message,
+                        image_url: savedImageUrl,
+                        level: level
+                    }]);
+                } else if (guestIp) {
+                    await supabase.from('chat_messages').insert([{
+                        guest_ip: guestIp,
+                        role: 'user',
+                        content: message,
+                        image_url: savedImageUrl,
+                        level: level
+                    }]);
+                }
+            } catch (dbUserMsgError) {
+                console.warn("Salvataggio messaggio utente su DB non riuscito:", dbUserMsgError);
             }
-        } catch (dbUserMsgError) {
-            console.warn("Salvataggio messaggio utente su DB non riuscito:", dbUserMsgError);
-        }
+        })();
 
         const stream = new ReadableStream({
             async start(controller) {
@@ -300,10 +334,10 @@ REGOLE FONDAMENTALI:
                     }
 
                     // Salva la risposta dell'assistente (in try/catch sicuro)
+                    await saveUserMessagePromise;
                     try {
-                        if (session?.user) {
-                            const uid = (session.user as { id: string }).id;
-                            await supabase.from('chat_messages').insert([{ user_id: uid, role: 'assistant', content: fullResponse, level: level }]);
+                        if (userId) {
+                            await supabase.from('chat_messages').insert([{ user_id: userId, role: 'assistant', content: fullResponse, level: level }]);
                         } else if (guestIp) {
                             await supabase.from('chat_messages').insert([{ guest_ip: guestIp, role: 'assistant', content: fullResponse, level: level }]);
                         }

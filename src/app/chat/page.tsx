@@ -478,6 +478,7 @@ export default function ChatPage() {
             while (true) {
                 const { done, value } = await reader.read();
                 if (done) break;
+                setIsLoading(false);
                 assistantMessage += decoder.decode(value, { stream: true });
                 latestMessages = [...newMessagesWithUser, { role: "assistant" as const, content: assistantMessage }];
                 setMessages(latestMessages);
