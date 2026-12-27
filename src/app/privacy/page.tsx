@@ -20,19 +20,12 @@ export default function PrivacyPage() {
                                 Questa Privacy Policy descrive i trattamenti di dati personali effettuati dal sito e dall&apos;applicazione
                                 in base al loro effettivo funzionamento tecnico.
                             </p>
-                            <p className="mt-2 text-sm text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-4">
-                                <strong>Nota di trasparenza:</strong> alcuni dettagli amministrativi (eventuale indirizzo di recapito
-                                completo o PEC se richiesto, unificazione dell&apos;indirizzo email ufficiale di contatto tra{" "}
-                                <code>giupy.wolf77@gmail.com</code> e <code>supporto@ilmiogeniotto.it</code> /{" "}
-                                <code>info@ilmiogeniotto.it</code> nella pagina Contatti, tempi massimi di conservazione definitivi su
-                                Supabase e formalizzazione dei DPA con i fornitori) sono in corso di conferma a cura del titolare.
-                            </p>
                         </section>
 
                         <section>
                             <h2 className="text-xl font-black text-slate-800 mb-3">2. Dati trattati, finalità e basi giuridiche</h2>
                             <p>
-                                In base alle funzionalità attive nel codice della piattaforma, vengono trattate le seguenti categorie di dati:
+                                In base alle funzionalità attive della piattaforma, vengono trattate le seguenti categorie di dati:
                             </p>
                             <ul className="list-disc pl-6 mt-3 space-y-3">
                                 <li>
@@ -63,8 +56,7 @@ export default function PrivacyPage() {
                                     e la data/ora di ultimo utilizzo per gestire il limite giornaliero gratuito e prevenire abusi.<br />
                                     <span className="text-sm text-slate-500">
                                         <em>Base giuridica:</em> esecuzione del servizio e legittimo interesse del titolare alla sicurezza e
-                                        alla prevenzione di abusi (art. 6, par. 1, lett. b ed f GDPR; il bilanciamento del legittimo interesse
-                                        deve essere validato legalmente dal titolare).
+                                        alla prevenzione di abusi (art. 6, par. 1, lett. b ed f GDPR).
                                     </span>
                                 </li>
                                 <li>
@@ -82,7 +74,7 @@ export default function PrivacyPage() {
                                     inappropriate) salvandoli su Supabase (tabella <code>reviews</code>) per la pubblicazione sul sito.<br />
                                     <span className="text-sm text-slate-500">
                                         <em>Base giuridica:</em> esecuzione della pubblicazione volontaria richiesta dall&apos;utente / consenso
-                                        (art. 6, par. 1, lett. a o b GDPR, da confermare a cura del titolare).
+                                        (art. 6, par. 1, lett. a o b GDPR).
                                     </span>
                                 </li>
                                 <li>
@@ -95,22 +87,19 @@ export default function PrivacyPage() {
                                     </span>
                                 </li>
                                 <li>
-                                    <strong>Donazioni volontarie (PayPal):</strong> l&apos;eventuale donazione volontaria a sostegno del
-                                    progetto educativo avviene esclusivamente su piattaforma esterna <strong>PayPal</strong>, soggetta
-                                    all&apos;informativa sulla privacy e alle condizioni di servizio di PayPal. Il sito non raccoglie né
-                                    conserva dati di pagamento o carte.
+                                    <strong>Donazioni volontarie (&ldquo;☕ Offrimi un caffè&rdquo; — PayPal):</strong> il sito non
+                                    ospita pubblicità né programmi di affiliazione commerciale. L&apos;eventuale donazione volontaria a
+                                    sostegno del progetto educativo avviene esclusivamente su piattaforma esterna <strong>PayPal</strong>,
+                                    soggetta all&apos;informativa sulla privacy e alle condizioni di servizio di PayPal. Il sito non
+                                    raccoglie né conserva dati di pagamento o carte.
                                 </li>
                             </ul>
-                            <p className="mt-3 text-sm text-slate-500 italic">
-                                Nota: l&apos;inquadramento giuridico definitivo delle singole basi giuridiche e la valutazione del legittimo
-                                interesse devono essere validati legalmente dal titolare del trattamento.
-                            </p>
                         </section>
 
                         <section>
                             <h2 className="text-xl font-black text-slate-800 mb-3">3. Tempi di conservazione dei dati</h2>
                             <p>
-                                In base a quanto implementato attualmente nel codice:
+                                In base al funzionamento attuale del servizio:
                             </p>
                             <ul className="list-disc pl-6 mt-2 space-y-2">
                                 <li>
@@ -127,8 +116,8 @@ export default function PrivacyPage() {
                                 </li>
                             </ul>
                             <p className="mt-2 text-sm text-slate-500">
-                                I tempi massimi di conservazione definitivi per ciascuna categoria di dati (in particolare per log IP ospiti,
-                                cronologia chat e account inattivi) devono essere stabiliti e formalizzati dal titolare.
+                                L&apos;utente può richiedere in qualsiasi momento la cancellazione dei propri dati personali dal database
+                                server scrivendo ai recapiti indicati nella sezione Contatti.
                             </p>
                         </section>
 
@@ -148,9 +137,9 @@ export default function PrivacyPage() {
                             <p className="mt-3">
                                 Alcuni dei fornitori sopra indicati (in particolare Google, Vercel e le relative infrastrutture cloud) hanno
                                 sede o possono trattare dati negli Stati Uniti o in altri Paesi al di fuori dello Spazio Economico Europeo (SEE).
-                                Il titolare è tenuto a verificare e documentare le garanzie di trasferimento applicabili ai sensi del Capo V
-                                del GDPR (quali decisioni di adeguatezza come l&apos;EU-U.S. Data Privacy Framework, Clausole Contrattuali Tipo
-                                e accordi sul trattamento dei dati / DPA con i fornitori).
+                                Tali trasferimenti avvengono sulla base delle garanzie previste dal Capo V del GDPR (quali decisioni di
+                                adeguatezza come l&apos;EU-U.S. Data Privacy Framework, Clausole Contrattuali Tipo e accordi sul trattamento
+                                dei dati / DPA predisposti dai rispettivi fornitori).
                             </p>
                         </section>
 
@@ -164,9 +153,9 @@ export default function PrivacyPage() {
                                 supervisione di chi esercita la responsabilità genitoriale (genitore o tutore legale).
                             </p>
                             <p className="mt-2">
-                                Segnaliamo con trasparenza che <strong>nel codice attuale non è implementata una verifica tecnica dell&apos;età</strong>{" "}
-                                né un meccanismo automatico di verifica del consenso genitoriale: invitiamo pertanto genitori e tutori a
-                                vigilare sull&apos;utilizzo del servizio da parte dei minori.
+                                Segnaliamo con trasparenza che la piattaforma non effettua una verifica tecnica automatica dell&apos;età
+                                né un controllo automatico del consenso genitoriale: invitiamo pertanto genitori e tutori a vigilare
+                                sull&apos;utilizzo del servizio da parte dei minori.
                             </p>
                         </section>
 
@@ -259,14 +248,13 @@ export default function PrivacyPage() {
                                 titolare del trattamento (<strong>Giuseppe Lupo</strong> — marchio <strong>wolf.G AI</strong>, Palermo, Italia)
                                 all&apos;indirizzo email:{" "}
                                 <span className="font-bold text-primary">giupy.wolf77@gmail.com</span>{" "}
-                                <span className="text-sm text-slate-500">
-                                    (recapito da confermare/unificare con gli indirizzi della pagina Contatti a cura del proprietario).
-                                </span>
+                                oppure tramite gli indirizzi indicati nella pagina{" "}
+                                <a href="/contatti" className="text-primary underline">Contatti</a>.
                             </p>
                         </section>
 
                         <p className="text-sm italic pt-8 border-t border-slate-100">
-                            Ultimo aggiornamento: 22 Dicembre 2026
+                            Ultimo aggiornamento: 26 Dicembre 2026
                         </p>
                     </div>
                 </div>

@@ -14,7 +14,7 @@ export default function TerminiPage() {
                         <h1 className="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight leading-tight mb-4">
                             Termini e Condizioni
                         </h1>
-                        <p className="text-slate-500 font-medium">Ultimo aggiornamento: 22 Dicembre 2026</p>
+                        <p className="text-slate-500 font-medium">Ultimo aggiornamento: 26 Dicembre 2026</p>
                     </div>
 
                     <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
@@ -27,8 +27,11 @@ export default function TerminiPage() {
 
                         <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">2. Descrizione del Servizio</h2>
-                            <p>
+                            <p className="mb-3">
                                 Geniotto è una piattaforma di assistenza educativa basata su Intelligenza Artificiale progettata per fungere da tutor virtuale per gli studenti. Il servizio fornisce supporto nello svolgimento dei compiti, ma l&apos;utente accetta che Geniotto è un ausilio didattico e non sostituisce l&apos;insegnamento scolastico ufficiale né garantisce risultati accademici specifici.
+                            </p>
+                            <p>
+                                Per garantire la continuità dello studio, le conversazioni vengono salvate sia localmente nel browser (<code>localStorage</code>) sia sul database cloud della piattaforma (Supabase), secondo quanto descritto nella Privacy Policy. Il sito non ospita pubblicità né collegamenti di affiliazione commerciale.
                             </p>
                         </section>
 
@@ -56,7 +59,7 @@ export default function TerminiPage() {
                             </p>
                         </section>
 
-                         <section>
+                        <section>
                             <h2 className="text-2xl font-black text-slate-800 mb-4">6. Modifiche ai Termini</h2>
                             <p>
                                 Ci riserviamo il diritto di aggiornare o modificare i presenti Termini. Le eventuali modifiche saranno pubblicate su questa pagina con l&apos;indicazione della data di aggiornamento; qualora l&apos;utente non intenda accettare i nuovi Termini, è invitato a interrompere l&apos;utilizzo del servizio.

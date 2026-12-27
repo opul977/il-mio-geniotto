@@ -8,11 +8,20 @@ import RewardAdModal from "@/components/RewardAdModal";
 import AuthBlockModal from "@/components/AuthBlockModal";
 import ReactMarkdown from "react-markdown";
 
+type RetryPayload = {
+    messageText: string;
+    images: string[];
+    level: "primary" | "middle" | "highschool";
+};
+
 type Message = {
     role: "user" | "assistant";
     content: string;
     image?: string;
     images?: string[];
+    isError?: boolean;
+    isInterrupted?: boolean;
+    retryPayload?: RetryPayload;
 };
 
 type Conversation = {
@@ -68,6 +77,9 @@ export default function ChatPage() {
     const [level, setLevel] = useState<"primary" | "middle" | "highschool">("primary");
     const [tokens, setTokens] = useState(10);
     const [isLoading, setIsLoading] = useState(false);
+    const [isThinking, setIsThinking] = useState(false);
+    const [isStreaming, setIsStreaming] = useState(false);
+    const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
     const [isListening, setIsListening] = useState(false);
     const [isSpeaking, setIsSpeaking] = useState(false);
     const [isAudioEnabled, setIsAudioEnabled] = useState(false);
@@ -78,6 +90,7 @@ export default function ChatPage() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const abortControllerRef = useRef<AbortController | null>(null);
 
     // Salva le conversazioni in localStorage
     const saveToLocalStorage = (convList: Conversation[]) => {
@@ -298,11 +311,13 @@ export default function ChatPage() {
         recognition.start();
     };
 
-    const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const scrollToBottom = (instant = false) => {
+        messagesEndRef.current?.scrollIntoView({ behavior: instant ? "auto" : "smooth" });
     };
 
-    useEffect(() => { scrollToBottom(); }, [messages]);
+    useEffect(() => {
+        scrollToBottom(isStreaming);
+    }, [messages, isThinking, isStreaming]);
 
     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -334,8 +349,19 @@ export default function ChatPage() {
         setSelectedImages(prev => prev.filter((_, idx) => idx !== indexToRemove));
     };
 
+    const abortActiveStream = () => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+            abortControllerRef.current = null;
+        }
+        setIsLoading(false);
+        setIsThinking(false);
+        setIsStreaming(false);
+    };
+
     // Crea una nuova chat
     const handleNewChat = () => {
+        abortActiveStream();
         const newId = `conv-${Date.now()}`;
         const newConv: Conversation = {
             id: newId,
@@ -361,6 +387,7 @@ export default function ChatPage() {
 
     // Seleziona una conversazione dalla sidebar
     const handleSelectConversation = (convId: string) => {
+        abortActiveStream();
         const target = conversations.find(c => c.id === convId);
         if (target) {
             setActiveConversationId(target.id);
@@ -403,6 +430,7 @@ export default function ChatPage() {
     // Svuota l'intera cronologia
     const handleClearAllConversations = () => {
         if (!confirm("Sei sicuro di voler cancellare tutta la cronologia delle chat?")) return;
+        abortActiveStream();
         const freshId = `conv-${Date.now()}`;
         const freshConv: Conversation = {
             id: freshId,
@@ -416,44 +444,43 @@ export default function ChatPage() {
         setMessages([DEFAULT_WELCOME]);
     };
 
-    const handleSend = async (customText?: string, customImages?: string[], customLevel?: "primary" | "middle" | "highschool") => {
-        const messageText = customText || input;
-        const imagesToSend = customImages || selectedImages;
-        if ((!messageText.trim() && imagesToSend.length === 0) || isLoading) return;
+    const executeChatRequest = async ({
+        messageText,
+        imagesToSend,
+        targetLevel,
+        baseMessagesWithUser,
+        historyMessages,
+        activeId
+    }: {
+        messageText: string;
+        imagesToSend: string[];
+        targetLevel: "primary" | "middle" | "highschool";
+        baseMessagesWithUser: Message[];
+        historyMessages: Message[];
+        activeId: string;
+    }) => {
+        abortActiveStream();
+        const controller = new AbortController();
+        abortControllerRef.current = controller;
 
-        if (tokens <= 0) {
-            if (!session) setIsAuthModalOpen(true);
-            else setIsRewardModalOpen(true);
-            return;
-        }
-
-        const activeId = activeConversationId || `conv-${Date.now()}`;
-        if (!activeConversationId) setActiveConversationId(activeId);
-
-        const userMessage: Message = { 
-            role: "user", 
-            content: messageText || (imagesToSend.length > 1 ? "Analizza queste foto" : "Analizza questa foto"), 
-            image: imagesToSend[0] || undefined,
-            images: imagesToSend.length > 0 ? imagesToSend : undefined
-        };
-
-        const newMessagesWithUser = [...messages, userMessage];
-        setMessages(newMessagesWithUser);
-        updateCurrentConversation(newMessagesWithUser, activeId);
-        setInput("");
-        setSelectedImages([]);
         setIsLoading(true);
+        setIsThinking(true);
+        setIsStreaming(false);
+
+        let assistantMessage = "";
+        let hasReceivedText = false;
 
         try {
             const response = await fetch("/api/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
+                signal: controller.signal,
                 body: JSON.stringify({
-                    message: messageText || (imagesToSend.length > 1 ? "Analizza queste foto" : "Analizza questa foto"),
+                    message: messageText,
                     images: imagesToSend,
                     image: imagesToSend[0] || null,
-                    level: customLevel || level,
-                    history: messages.slice(-10).map(m => ({ role: m.role, content: m.content })),
+                    level: targetLevel,
+                    history: historyMessages.slice(-10).map(m => ({ role: m.role, content: m.content })),
                 })
             });
 
@@ -464,24 +491,60 @@ export default function ChatPage() {
                     else setIsRewardModalOpen(true);
                     throw new Error("Token esauriti");
                 }
-                throw new Error(errorData.error || "Errore del server");
+                if (response.status === 401) {
+                    throw new Error("Unauthorized");
+                }
+                throw new Error(errorData.error || `Errore del server (${response.status})`);
             }
 
             const reader = response.body?.getReader();
             const decoder = new TextDecoder();
-            if (!reader) throw new Error("Impossibile leggere la risposta.");
+            if (!reader) throw new Error("Impossibile leggere la risposta dal server.");
 
-            let assistantMessage = "";
-            let latestMessages = [...newMessagesWithUser, { role: "assistant" as const, content: "" }];
-            setMessages(latestMessages);
+            let latestMessages = baseMessagesWithUser;
 
             while (true) {
                 const { done, value } = await reader.read();
-                if (done) break;
-                setIsLoading(false);
-                assistantMessage += decoder.decode(value, { stream: true });
-                latestMessages = [...newMessagesWithUser, { role: "assistant" as const, content: assistantMessage }];
-                setMessages(latestMessages);
+                if (done) {
+                    const remaining = decoder.decode();
+                    if (remaining) {
+                        assistantMessage += remaining;
+                        if (!hasReceivedText && assistantMessage.trim().length > 0) {
+                            hasReceivedText = true;
+                            setIsThinking(false);
+                            setIsStreaming(true);
+                        }
+                        if (hasReceivedText) {
+                            latestMessages = [
+                                ...baseMessagesWithUser,
+                                { role: "assistant" as const, content: assistantMessage }
+                            ];
+                            setMessages(latestMessages);
+                        }
+                    }
+                    break;
+                }
+
+                const chunkText = decoder.decode(value, { stream: true });
+                if (chunkText) {
+                    assistantMessage += chunkText;
+                    if (!hasReceivedText && assistantMessage.trim().length > 0) {
+                        hasReceivedText = true;
+                        setIsThinking(false);
+                        setIsStreaming(true);
+                    }
+                    if (hasReceivedText) {
+                        latestMessages = [
+                            ...baseMessagesWithUser,
+                            { role: "assistant" as const, content: assistantMessage }
+                        ];
+                        setMessages(latestMessages);
+                    }
+                }
+            }
+
+            if (!assistantMessage.trim()) {
+                throw new Error("EMPTY_RESPONSE");
             }
 
             // Salva la chat finale aggiornata
@@ -493,21 +556,134 @@ export default function ChatPage() {
             }
         } catch (error: unknown) {
             const err = error as Error;
+            if (err.name === "AbortError") {
+                return;
+            }
             console.error("Chat Error:", err);
+
             if (err.message !== "Token esauriti") {
-                const errorMsg: Message = {
-                    role: "assistant",
-                    content: err.message === "Unauthorized"
-                        ? "Ehi! Per parlare con me devi prima fare l'accesso! 🐺"
-                        : "Geniotto ha avuto un piccolo intoppo... Riprova tra un attimo! 🤖"
+                const retryPayload: RetryPayload = {
+                    messageText,
+                    images: imagesToSend,
+                    level: targetLevel,
                 };
-                const withError = [...newMessagesWithUser, errorMsg];
+
+                const isPartialStream = hasReceivedText && assistantMessage.trim().length > 0;
+                const errorText =
+                    err.message === "Unauthorized"
+                        ? "Ehi! Per parlare con me devi prima fare l'accesso! 🐺"
+                        : err.message === "EMPTY_RESPONSE"
+                            ? "Geniotto non ha restituito alcuna risposta. La connessione potrebbe essersi interrotta."
+                            : err.name === "TypeError"
+                                ? "Connessione interrotta o errore di rete. Controlla internet e riprova."
+                                : (err.message || "Geniotto ha avuto un piccolo intoppo... Riprova tra un attimo! 🤖");
+
+                const errorMsg: Message = isPartialStream
+                    ? {
+                        role: "assistant",
+                        content: assistantMessage,
+                        isError: true,
+                        isInterrupted: true,
+                        retryPayload,
+                    }
+                    : {
+                        role: "assistant",
+                        content: errorText,
+                        isError: true,
+                        isInterrupted: false,
+                        retryPayload,
+                    };
+
+                const withError = [...baseMessagesWithUser, errorMsg];
                 setMessages(withError);
                 updateCurrentConversation(withError, activeId);
             }
         } finally {
+            if (abortControllerRef.current === controller) {
+                abortControllerRef.current = null;
+            }
             setIsLoading(false);
+            setIsThinking(false);
+            setIsStreaming(false);
         }
+    };
+
+    const handleSend = async (customText?: string, customImages?: string[], customLevel?: "primary" | "middle" | "highschool") => {
+        const rawText = customText !== undefined ? customText : input;
+        const imagesToSend = customImages || selectedImages;
+        if ((!rawText.trim() && imagesToSend.length === 0) || isLoading) return;
+
+        if (tokens <= 0) {
+            if (!session) setIsAuthModalOpen(true);
+            else setIsRewardModalOpen(true);
+            return;
+        }
+
+        const activeId = activeConversationId || `conv-${Date.now()}`;
+        if (!activeConversationId) setActiveConversationId(activeId);
+
+        const messageText = rawText.trim() || (imagesToSend.length > 1 ? "Analizza queste foto" : "Analizza questa foto");
+        const targetLevel = customLevel || level;
+
+        const userMessage: Message = { 
+            role: "user", 
+            content: messageText, 
+            image: imagesToSend[0] || undefined,
+            images: imagesToSend.length > 0 ? imagesToSend : undefined
+        };
+
+        const historyBeforeSend = messages.filter(m => !m.isError);
+        const newMessagesWithUser = [...messages, userMessage];
+        setMessages(newMessagesWithUser);
+        updateCurrentConversation(newMessagesWithUser, activeId);
+        setInput("");
+        setSelectedImages([]);
+
+        await executeChatRequest({
+            messageText,
+            imagesToSend,
+            targetLevel,
+            baseMessagesWithUser: newMessagesWithUser,
+            historyMessages: historyBeforeSend,
+            activeId,
+        });
+    };
+
+    const handleRetry = async (msgIndex: number) => {
+        if (isLoading) return;
+
+        if (tokens <= 0) {
+            if (!session) setIsAuthModalOpen(true);
+            else setIsRewardModalOpen(true);
+            return;
+        }
+
+        const targetMsg = messages[msgIndex];
+        const prevUserMsg = msgIndex > 0 && messages[msgIndex - 1]?.role === "user"
+            ? messages[msgIndex - 1]
+            : null;
+
+        const messageText = targetMsg?.retryPayload?.messageText || prevUserMsg?.content || "";
+        const imagesToSend = targetMsg?.retryPayload?.images || prevUserMsg?.images || (prevUserMsg?.image ? [prevUserMsg.image] : []);
+        const targetLevel = targetMsg?.retryPayload?.level || level;
+
+        if (!messageText && imagesToSend.length === 0) return;
+
+        const activeId = activeConversationId || `conv-${Date.now()}`;
+        const baseMessagesWithUser = messages.slice(0, msgIndex);
+        const historyBeforeUser = messages.slice(0, Math.max(0, msgIndex - 1)).filter(m => !m.isError);
+
+        setMessages(baseMessagesWithUser);
+        updateCurrentConversation(baseMessagesWithUser, activeId);
+
+        await executeChatRequest({
+            messageText,
+            imagesToSend,
+            targetLevel,
+            baseMessagesWithUser,
+            historyMessages: historyBeforeUser,
+            activeId,
+        });
     };
 
     useEffect(() => {
@@ -531,24 +707,25 @@ export default function ChatPage() {
     const userConversationsCount = conversations.filter(c => c.messages.some(m => m.role === 'user')).length;
 
     return (
-        <main className="h-screen bg-[#f9fafb] flex overflow-hidden font-sans">
+        <main className="h-[100dvh] bg-[#f9fafb] flex overflow-hidden font-sans">
             {/* Sidebar con Cronologia Persistente */}
             <aside className={`
-                fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col shrink-0 transition-transform duration-300 ease-in-out md:relative md:translate-x-0
+                fixed inset-y-0 left-0 z-[60] w-[85vw] max-w-72 bg-white border-r border-slate-200 flex flex-col shrink-0 transition-transform duration-300 ease-in-out md:relative md:z-auto md:w-72 md:translate-x-0
                 ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
             `}>
                 {/* Nuova Chat */}
                 <div className="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
                     <button 
                         onClick={handleNewChat}
-                        className="flex-1 flex items-center justify-center gap-2.5 bg-blue-50/80 hover:bg-blue-100/90 border border-blue-200/80 p-3.5 rounded-2xl transition-all group shadow-sm active:scale-95"
+                        className="flex-1 flex items-center justify-center gap-2.5 bg-blue-50/80 hover:bg-blue-100/90 border border-blue-200/80 p-3.5 rounded-2xl transition-all group shadow-sm active:scale-95 min-h-[44px]"
                     >
                         <span className="text-lg group-hover:scale-110 transition-transform">➕</span>
                         <span className="font-black text-xs uppercase tracking-wider text-primary">Nuova Chat</span>
                     </button>
                     <button 
                         onClick={() => setIsSidebarOpen(false)} 
-                        className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 text-slate-500 font-bold"
+                        aria-label="Chiudi cronologia"
+                        className="md:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-slate-100 text-slate-600 font-bold active:scale-95"
                     >
                         ✕
                     </button>
@@ -598,7 +775,8 @@ export default function ChatPage() {
                                     </div>
                                     <button
                                         onClick={(e) => handleDeleteConversation(conv.id, e)}
-                                        className="opacity-0 group-hover:opacity-100 hover:text-red-500 p-1.5 rounded-lg hover:bg-white text-slate-400 transition-all text-xs shrink-0 ml-1"
+                                        aria-label="Elimina chat"
+                                        className="opacity-100 md:opacity-0 md:group-hover:opacity-100 hover:text-red-500 w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white text-slate-400 transition-all text-xs shrink-0 ml-1"
                                         title="Elimina chat"
                                     >
                                         ✕
@@ -629,127 +807,213 @@ export default function ChatPage() {
 
             {/* Overlay mobile */}
             {isSidebarOpen && (
-                <div className="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-40 md:hidden" onClick={() => setIsSidebarOpen(false)} />
+                <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-sm z-[55] md:hidden" onClick={() => setIsSidebarOpen(false)} />
             )}
 
             {/* Chat Area */}
-            <div className="flex-1 flex flex-col relative h-full bg-white md:bg-[#f9fafb]">
-                <header className="absolute top-0 left-0 right-0 z-30 p-4 md:p-6 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+            <div className="flex-1 flex flex-col min-w-0 h-full bg-white md:bg-[#f9fafb]">
+                <Navbar />
+
+                {/* Sub-header sotto Navbar: visibile su mobile per cronologia e su tutti i device per livello scolastico */}
+                <div className="pt-[88px] md:pt-[104px] px-3 sm:px-6 pb-2.5 bg-white/95 md:bg-[#f9fafb]/95 backdrop-blur-sm border-b border-slate-100 shrink-0 z-20">
+                    <div className="max-w-3xl mx-auto flex items-center justify-between gap-2">
                         <button 
                             onClick={() => setIsSidebarOpen(true)}
-                            className="md:hidden w-12 h-12 bg-white shadow-sm border border-slate-100 rounded-2xl flex items-center justify-center text-xl"
+                            className="md:hidden h-11 px-3.5 bg-white shadow-sm border border-slate-200 rounded-2xl flex items-center justify-center gap-2 text-xs font-black uppercase tracking-wider text-slate-700 active:scale-95 shrink-0"
                             title="Apri cronologia"
                         >
-                            📜
+                            <span className="text-base">📜</span>
+                            <span>Chat</span>
                         </button>
-                        <Navbar />
+
+                        {/* Selettore Livello Scolastico accessibile anche su smartphone */}
+                        <div className="flex items-center bg-white px-1.5 py-1 rounded-2xl shadow-sm border border-slate-100 gap-1 overflow-x-auto ml-auto">
+                            <button onClick={() => setLevel("primary")} className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-black uppercase whitespace-nowrap transition-all ${level === "primary" ? "bg-primary text-white shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>Elementari</button>
+                            <button onClick={() => setLevel("middle")} className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-black uppercase whitespace-nowrap transition-all ${level === "middle" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>Medie</button>
+                            <button onClick={() => setLevel("highschool")} className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-black uppercase whitespace-nowrap transition-all ${level === "highschool" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>Superiori</button>
+                        </div>
                     </div>
-                    
-                    {/* Badge Livello Scolastico */}
-                    <div className="hidden lg:flex bg-white/80 backdrop-blur-md px-4 py-2 rounded-2xl shadow-sm border border-slate-100 gap-2 mt-4">
-                        <button onClick={() => setLevel("primary")} className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${level === "primary" ? "bg-primary text-white" : "text-slate-400 hover:text-slate-600"}`}>Elementari</button>
-                        <button onClick={() => setLevel("middle")} className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${level === "middle" ? "bg-orange-500 text-white" : "text-slate-400 hover:text-slate-600"}`}>Medie</button>
-                        <button onClick={() => setLevel("highschool")} className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${level === "highschool" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-600"}`}>Superiori</button>
-                    </div>
-                </header>
+                </div>
 
                 {/* Container Messaggi */}
-                <div className="flex-1 overflow-y-auto pt-32 pb-32 custom-scrollbar">
-                    <div className="max-w-3xl mx-auto px-6 flex flex-col gap-8">
+                <div className="flex-1 overflow-y-auto py-4 sm:py-6 custom-scrollbar min-h-0">
+                    <div className="max-w-3xl mx-auto px-3 sm:px-6 flex flex-col gap-5 sm:gap-8">
                         {messages.map((msg, i) => (
-                            <div key={i} className={`flex gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
+                            <div key={i} className={`flex gap-2.5 sm:gap-4 animate-in fade-in slide-in-from-bottom-4 duration-300 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
                                 {/* Avatar */}
-                                <div className={`w-10 h-10 rounded-2xl flex-shrink-0 flex items-center justify-center text-xl shadow-sm ${msg.role === "user" ? "bg-primary text-white" : "bg-white border border-slate-200"}`}>
+                                <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex-shrink-0 flex items-center justify-center text-base sm:text-xl shadow-sm ${msg.role === "user" ? "bg-primary text-white" : "bg-white border border-slate-200"}`}>
                                     {msg.role === "user" ? (session?.user?.name?.[0] || "👤") : "🤖"}
                                 </div>
 
                                 {/* Bubble */}
-                                <div className={`flex flex-col max-w-[85%] ${msg.role === "user" ? "items-end" : "items-start"}`}>
-                                    <div className={`group relative p-6 rounded-[2rem] shadow-sm transition-all ${msg.role === "user" 
+                                <div className={`flex flex-col max-w-[88%] sm:max-w-[85%] min-w-0 ${msg.role === "user" ? "items-end" : "items-start"}`}>
+                                    <div className={`group relative w-full min-w-0 p-3.5 sm:p-6 rounded-2xl sm:rounded-[2rem] shadow-sm transition-all ${msg.role === "user" 
                                         ? "bg-primary text-white rounded-tr-none shadow-blue-100" 
-                                        : "bg-white text-slate-800 rounded-tl-none border border-slate-100 shadow-slate-100"
+                                        : msg.isError && !msg.isInterrupted
+                                            ? "bg-red-50/70 text-slate-800 rounded-tl-none border border-red-200 shadow-red-100/50"
+                                            : msg.isInterrupted
+                                                ? "bg-white text-slate-800 rounded-tl-none border border-amber-200 shadow-amber-100/50"
+                                                : "bg-white text-slate-800 rounded-tl-none border border-slate-100 shadow-slate-100"
                                     }`}>
                                         {/* Supporto Immagini */}
                                         {msg.images && msg.images.length > 0 ? (
-                                            <div className={`mb-4 grid gap-2 ${msg.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                                            <div className={`mb-3 sm:mb-4 grid gap-2 ${msg.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
                                                 {msg.images.map((img, idx) => (
-                                                    <div key={idx} className="relative w-full h-48 rounded-xl overflow-hidden border-2 border-white/20 shadow-md">
+                                                    <div key={idx} className="relative w-full h-40 sm:h-48 rounded-xl overflow-hidden border-2 border-white/20 shadow-md">
                                                         <Image src={img} alt={`Compito ${idx + 1}`} fill className="object-cover" />
                                                     </div>
                                                 ))}
                                             </div>
                                         ) : msg.image ? (
-                                            <div className="mb-4 relative w-full h-64 rounded-2xl overflow-hidden border-2 border-white/20 shadow-md">
+                                            <div className="mb-3 sm:mb-4 relative w-full h-48 sm:h-64 rounded-2xl overflow-hidden border-2 border-white/20 shadow-md">
                                                 <Image src={msg.image} alt="Compito" fill className="object-cover" />
                                             </div>
                                         ) : null}
                                         
-                                        <div className={`prose max-w-none font-bold leading-relaxed text-[15px] sm:text-base ${msg.role === "user" ? "prose-invert" : "prose-slate"}`}>
+                                        <div className={`prose max-w-none min-w-0 w-full overflow-hidden break-words font-semibold sm:font-bold leading-relaxed text-[15px] sm:text-base ${msg.role === "user" ? "prose-invert whitespace-pre-wrap" : "prose-slate"}`}>
                                             {msg.role === "assistant" ? (
-                                                <div className="markdown-content">
-                                                    <ReactMarkdown>{msg.content}</ReactMarkdown>
+                                                <div className="markdown-content min-w-0 w-full">
+                                                    <ReactMarkdown
+                                                        components={{
+                                                            pre: ({ children }) => (
+                                                                <pre className="bg-slate-900 text-slate-100 p-3 sm:p-5 rounded-xl sm:rounded-2xl overflow-x-auto max-w-full my-3 sm:my-4 font-mono text-xs sm:text-sm border border-slate-800 shadow-md">
+                                                                    {children}
+                                                                </pre>
+                                                            ),
+                                                            code: ({ className, children, ...props }) => {
+                                                                const isBlock = Boolean(className?.includes("language-"));
+                                                                if (isBlock) {
+                                                                    return <code className={`${className || ""} bg-transparent text-slate-100 p-0 text-xs sm:text-sm`} {...props}>{children}</code>;
+                                                                }
+                                                                return <code className="font-mono font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded-md text-[0.88em] break-words" {...props}>{children}</code>;
+                                                            },
+                                                            table: ({ children }) => (
+                                                                <div className="w-full overflow-x-auto my-3 rounded-xl border border-slate-200">
+                                                                    <table className="min-w-full text-xs sm:text-sm border-collapse">
+                                                                        {children}
+                                                                    </table>
+                                                                </div>
+                                                            )
+                                                        }}
+                                                    >
+                                                        {msg.content}
+                                                    </ReactMarkdown>
                                                 </div>
                                             ) : (
                                                 msg.content
                                             )}
                                         </div>
 
-                                        {/* Azioni veloci bolla */}
-                                        {msg.role === "assistant" && msg.content && (
-                                            <div className="absolute -bottom-10 left-0 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <button onClick={() => speak(msg.content)} className="w-8 h-8 rounded-full bg-white border border-slate-100 flex items-center justify-center text-xs shadow-sm hover:bg-slate-50 transition-colors" title="Ascolta">🔊</button>
-                                                <button onClick={() => {
-                                                    navigator.clipboard.writeText(msg.content);
-                                                    alert("Copiato!");
-                                                }} className="w-8 h-8 rounded-full bg-white border border-slate-100 flex items-center justify-center text-xs shadow-sm hover:bg-slate-50 transition-colors" title="Copia">📋</button>
+                                        {/* Avviso errore / risposta interrotta + pulsante Riprova */}
+                                        {(msg.isError || msg.isInterrupted) && (
+                                            <div className="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5">
+                                                {msg.isInterrupted && (
+                                                    <span className="text-xs font-bold text-amber-700">
+                                                        ⚠️ Risposta interrotta prima della fine.
+                                                    </span>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleRetry(i)}
+                                                    disabled={isLoading}
+                                                    className="min-h-[40px] px-4 py-2 rounded-xl bg-primary hover:bg-blue-600 disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-95 transition-all inline-flex items-center gap-1.5"
+                                                >
+                                                    <span>🔄</span>
+                                                    <span>Riprova</span>
+                                                </button>
                                             </div>
                                         )}
                                     </div>
-                                    <span className="mt-2 text-[9px] font-black text-slate-300 uppercase tracking-widest px-4">
-                                        {msg.role === "user" ? "Tu" : "Geniotto AI"}
-                                    </span>
+
+                                    {/* Footer bolla: autore + azioni accessibili anche su touch */}
+                                    <div className={`mt-1.5 px-2 flex items-center gap-2 flex-wrap ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                            {msg.role === "user" ? "Tu" : "Geniotto AI"}
+                                        </span>
+                                        {msg.role === "assistant" && msg.content && (!msg.isError || msg.isInterrupted) && (
+                                            <div className="flex items-center gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => speak(msg.content)}
+                                                    className="min-w-[36px] min-h-[36px] px-2 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs shadow-sm hover:bg-slate-50 active:scale-95 transition-all"
+                                                    title="Ascolta"
+                                                    aria-label="Ascolta risposta"
+                                                >
+                                                    🔊
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        navigator.clipboard.writeText(msg.content);
+                                                        setCopiedIndex(i);
+                                                        setTimeout(() => setCopiedIndex(prev => (prev === i ? null : prev)), 2000);
+                                                    }}
+                                                    className="min-w-[36px] min-h-[36px] px-2 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xs shadow-sm hover:bg-slate-50 active:scale-95 transition-all"
+                                                    title="Copia"
+                                                    aria-label="Copia risposta"
+                                                >
+                                                    {copiedIndex === i ? "✓" : "📋"}
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         ))}
 
-                        {isLoading && (
-                            <div className="flex gap-4 animate-pulse">
-                                <div className="w-10 h-10 rounded-2xl bg-slate-100 flex-shrink-0" />
-                                <div className="bg-white p-6 rounded-[2rem] rounded-tl-none border border-slate-100 shadow-sm w-32 flex gap-1.5 items-center justify-center">
-                                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
-                                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
-                                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                        {isThinking && (
+                            <div role="status" aria-live="polite" className="flex gap-2.5 sm:gap-4 animate-in fade-in duration-200">
+                                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white border border-slate-200 flex-shrink-0 flex items-center justify-center text-base sm:text-xl shadow-sm">
+                                    🤖
+                                </div>
+                                <div className="bg-white px-4 py-3.5 sm:px-6 sm:py-4 rounded-2xl sm:rounded-[2rem] rounded-tl-none border border-slate-100 shadow-sm flex items-center gap-3">
+                                    <div className="flex gap-1.5 items-center">
+                                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
+                                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
+                                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                                    </div>
+                                    <span className="text-xs sm:text-sm font-bold text-slate-500">
+                                        Geniotto sta pensando...
+                                    </span>
                                 </div>
                             </div>
                         )}
-                        <div ref={messagesEndRef} className="h-4" />
+                        <div ref={messagesEndRef} className="h-2" />
                     </div>
                 </div>
 
                 {/* Barra Input con Anteprima Foto Multiple */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-white via-white/90 to-transparent">
-                    <div className="max-w-3xl mx-auto flex flex-col gap-3">
+                <div className="shrink-0 px-3 pt-2 pb-3 sm:px-6 sm:pb-5 bg-gradient-to-t from-white via-white to-white/95 border-t border-slate-100/80">
+                    <div className="max-w-3xl mx-auto flex flex-col gap-2.5">
                         
                         {selectedImages.length > 0 && (
-                            <div className="mx-4 flex flex-wrap gap-2 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                            <div className="mx-1 sm:mx-4 flex flex-wrap gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-300">
                                 {selectedImages.map((img, idx) => (
-                                    <div key={idx} className="relative w-20 h-20 rounded-2xl overflow-hidden border-4 border-white shadow-2xl group">
-                                        <Image src={img} alt={`Preview ${idx + 1}`} fill className="object-cover" />
-                                        <button onClick={() => removeImage(idx)} className="absolute inset-0 bg-red-500/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity font-black text-xs">ELIMINA</button>
+                                    <div key={idx} className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white shadow-lg">
+                                        <div className="relative w-full h-full rounded-2xl overflow-hidden">
+                                            <Image src={img} alt={`Preview ${idx + 1}`} fill className="object-cover" />
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => removeImage(idx)}
+                                            aria-label={`Rimuovi immagine ${idx + 1}`}
+                                            className="absolute -top-2 -right-2 w-7 h-7 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-md font-black text-xs active:scale-95"
+                                        >
+                                            ✕
+                                        </button>
                                     </div>
                                 ))}
                             </div>
                         )}
 
                         <div className="relative group">
-                            <div className="absolute inset-0 bg-primary/10 rounded-[2.5rem] blur-2xl group-focus-within:bg-primary/20 transition-all opacity-50" />
-                            <div className="relative flex items-center bg-white border-2 border-slate-100 rounded-[2.5rem] p-2 shadow-2xl focus-within:border-primary/30 transition-all">
+                            <div className="absolute inset-0 bg-primary/10 rounded-[2rem] sm:rounded-[2.5rem] blur-2xl group-focus-within:bg-primary/20 transition-all opacity-50" />
+                            <div className="relative flex items-center bg-white border-2 border-slate-100 rounded-[2rem] sm:rounded-[2.5rem] p-1.5 sm:p-2 shadow-xl focus-within:border-primary/30 transition-all gap-1">
                                 <input type="file" multiple className="hidden" ref={fileInputRef} accept="image/*" onChange={handleFileUpload} />
                                 
-                                <button onClick={() => fileInputRef.current?.click()} className="w-12 h-12 flex items-center justify-center text-xl hover:bg-slate-50 rounded-full transition-all shrink-0" title="Allega foto">📸</button>
+                                <button type="button" onClick={() => fileInputRef.current?.click()} className="w-11 h-11 flex items-center justify-center text-lg sm:text-xl hover:bg-slate-50 rounded-full transition-all shrink-0 active:scale-95" title="Allega foto" aria-label="Allega foto">📸</button>
                                 
-                                <button onClick={startSpeechRecognition} className={`w-12 h-12 flex items-center justify-center text-xl rounded-full transition-all shrink-0 ${isListening ? "bg-red-500 text-white animate-pulse" : "hover:bg-slate-50 text-slate-400"}`}>
+                                <button type="button" onClick={startSpeechRecognition} className={`w-11 h-11 flex items-center justify-center text-lg sm:text-xl rounded-full transition-all shrink-0 active:scale-95 ${isListening ? "bg-red-500 text-white animate-pulse" : "hover:bg-slate-50 text-slate-400"}`} title="Dettatura vocale" aria-label="Dettatura vocale">
                                     {isListening ? "⏹️" : "🎙️"}
                                 </button>
 
@@ -757,23 +1021,30 @@ export default function ChatPage() {
                                     type="text"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
-                                    onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" && !e.shiftKey) {
+                                            e.preventDefault();
+                                            handleSend();
+                                        }
+                                    }}
                                     placeholder="Chiedi aiuto al tuo Geniotto..."
-                                    className="flex-1 bg-transparent border-none py-4 px-4 text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-300 focus:outline-none"
+                                    className="min-w-0 flex-1 bg-transparent border-none py-3 px-2 sm:px-4 text-base font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none"
                                 />
 
                                 <button
+                                    type="button"
                                     onClick={() => handleSend()}
                                     disabled={isLoading || (!input.trim() && selectedImages.length === 0)}
-                                    className="bg-primary hover:bg-blue-600 disabled:opacity-50 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all shrink-0"
+                                    aria-label="Invia messaggio"
+                                    className="bg-primary hover:bg-blue-600 disabled:opacity-50 text-white w-11 h-11 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all shrink-0"
                                 >
-                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 rotate-45">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6 rotate-45">
                                         <path d="M12 4V20M12 4L8 8M12 4L16 8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                                     </svg>
                                 </button>
                             </div>
                         </div>
-                        <p className="text-center text-[9px] font-bold text-slate-300 uppercase tracking-widest">
+                        <p className="text-center text-[10px] font-bold text-slate-400 leading-tight px-2">
                             Geniotto AI può commettere errori. Verifica sempre le informazioni importanti. 🐺
                         </p>
                     </div>

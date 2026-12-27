@@ -181,7 +181,15 @@ export default function ContattiPage() {
                             <h4 className="font-black text-slate-800 text-lg mb-2">Geniotto è disponibile su smartphone?</h4>
                             <p className="text-slate-600 font-medium text-sm leading-relaxed">
                                 Sì! Puoi usare <strong>Il Mio Geniotto</strong> direttamente dal browser di smartphone
-                                e tablet, con un&apos;interfaccia ottimizzata per schermi touch.
+                                e tablet oppure scaricare l&apos;app Android ufficiale su{" "}
+                                <a
+                                    href="https://play.google.com/store/apps/details?id=com.antigravity.geniotto&hl=it"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-primary font-bold hover:underline"
+                                >
+                                    Google Play Store
+                                </a>.
                             </p>
                         </div>
 
